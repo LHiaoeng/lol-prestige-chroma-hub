@@ -1,6 +1,6 @@
 # 前端规范
 
-视觉规则见 [DESIGN.md](../DESIGN.md)，浏览器主题变量见 [tokens.css](../src/styles/tokens.css)。组件实现与测试在 [src/components](../src/components/)。组件变更执行 [上游对照与验收](antdv-next-component-replication.md)，页面结构与响应式见 [页面模板](page-templates.md)。
+本文说明共享样式、组件和交互的接入。视觉与 Token 规范见 [DESIGN.md](../DESIGN.md) 和 [tokens.css](../src/styles/tokens.css)。页面骨架与响应式验收见 [页面模板](page-templates.md)。组件实现与测试在 [src/components](../src/components/)，组件变更执行 [上游对照与验收](antdv-next-component-replication.md)。
 
 ## 共用规则
 
@@ -25,5 +25,16 @@
 - **Card 悬停与焦点**。通用 Card 默认 `hoverable`；全站卡片默认使用 `--line` 和 `--shadow-card`。鼠标悬停或卡内出现 `:focus-visible` 时，整卡同步使用 `--gold` 边框和 `--shadow-card-highlight`，两种状态同时存在时任一状态结束都不会提前复位。嵌套卡片只强调最内层；整卡链接使用卡片边框表达焦点，卡内按钮仍保留自己的焦点环。状态过渡使用 `--motion-mid`；卡片位置、背景和封面尺寸保持稳定。预览和卡片操作入口仍由各自规则显隐。实现依据为固定版本 [Antdv Next Card style-class 示例](https://github.com/antdv-next/antdv-next/blob/839bec66f18a78eeef5c6843b78ea4a54d73b248/docs/src/pages/components/card/demo/style-class.vue#L21)。
 - **Card 标题**。固定上游 [Card 头部样式](https://github.com/antdv-next/antdv-next/blob/839bec66f18a78eeef5c6843b78ea4a54d73b248/packages/antdv-next/src/card/style/index.ts#L98) 默认采用 16px 强字重，小号卡头使用 14px；[Card.Meta 标题样式](https://github.com/antdv-next/antdv-next/blob/839bec66f18a78eeef5c6843b78ea4a54d73b248/packages/antdv-next/src/card/style/index.ts#L230) 使用 16px、`colorTextHeading`、强字重和文本省略。本站有意将这些卡头与正文标题合并为 14/22px、600 字重和主文本色，以增加窄卡名称与资料空间。卡头、正文、封面叠字、文章卡和资料树顶层名称均单行省略；仅溢出标题显示全名。样式集中于 [global.css](../src/styles/global.css)，溢出状态由 [card-title.ts](../src/components/card-title.ts) 按实际布局同步，动态列表、视图切换和视口变化也会重新检查。读屏仍读取完整文本，已有详情或资料入口保留原语义；博文占位卡用原生 `details/summary` 提供触屏和键盘的全名展开。
 - **Tooltip**。上游 [Tooltip 文档](https://www.antdv-next.com/components/tooltip-cn.md) 将其用于鼠标移入显示、移出隐藏的简短提示，并可代替系统 `title`。本站在 Astro 中用 [tooltip.ts](../src/components/tooltip.ts) 复刻浮层：`createTooltip` 包装已有触发器，`bindTooltip` 原位绑定卡片标题以避免改变卡片布局。卡片标题只有实际溢出时才绑定 Tooltip；悬停和键盘聚焦显示全名，尺寸或内容变化后移除／更新提示。本站保留顶部／底部自动定位；上游其他方向、自定义对齐、箭头开关和受控显隐不属于本次标题使用范围。
-- **媒体预览与下载**。[页面模板](page-templates.md#详情页媒体相册) 规定预览交互。[ImageViewer](../src/components/ImageViewer.astro) 的 `downloadFilename` 和动态触发器的 `data-preview-filename` 均使用共享下载方法。文件名优先取指定名，其次取当前媒体名和资源文件名，优先保留源扩展名。按 Windows 命名规则清理并进行 Unicode 规范化，文件名最多 240 个 UTF-8 字节。
 - **BorderBeam**。[共享实现](../src/components/border-beam/) 按 [上游样式](https://github.com/antdv-next/antdv-next/blob/839bec66f18a78eeef5c6843b78ea4a54d73b248/packages/antdv-next/src/border-beam/style/index.ts) 绘制遮罩与圆角路径。皮肤详情只为目录匹配的臻彩启用流光，颜色来自主题金和该记录的全部 `colors`。每种颜色独立渲染并均匀错开相位。首页 Card Tabs 通过 `tabBorderBeam` 提供三条渐变。动画层贴合外边框，卡片根保持 `overflow: visible`，装饰层不捕获指针。减少动态效果或能力不支持时保留静态边框。
+
+## 目录筛选栏
+
+- 静态和运行时目录统一使用 [`.catalog-sticky-filterbar`](../src/styles/global.css) 处理页头偏移、层级、主题背景和窄屏底部分隔线。工具栏与结果留在同一区块，吸顶以该区块为边界。分组标题同时吸顶时，按筛选栏的实际高度偏移。
+- 窄屏优先让搜索和筛选入口并排，附加控件可收进抽屉，命中数独立一行。接入 [TftFilterDrawer](../src/components/TftFilterDrawer.astro) 时，筛选容器加 `tft-filterbar`，搜索和命中数容器分别标记 `data-tft-filter-search` 和 `data-tft-filter-count`。
+- 有装饰原画的详情页使用共享吸顶状态。关联内容的筛选栏在流内保持透明，实际吸顶时显示背板。
+
+## 媒体预览与背景
+
+- **媒体区与相册**。主媒体、媒体选择和操作放在同一区块。画框与加载占位使用相同比例，短视口可滚动访问操作。使用 [ImageViewer](../src/components/ImageViewer.astro) 统一预览、切换与关闭。页面提供同组媒体切换时，关闭相册后同步到最后查看项。窄屏工具栏避开安全区。
+- **原文件下载**。`ImageViewer` 的 `downloadFilename` 和动态触发器的 `data-preview-filename` 均使用共享下载方法。文件名优先取指定名，其次取当前媒体名和资源文件名，优先保留源扩展名。按 Windows 命名规则清理并进行 Unicode 规范化，文件名最多 240 个 UTF-8 字节。
+- **固定装饰背景**。使用 [backgrounds.css](../src/styles/backgrounds.css) 的共享背景层。普通内页使用 `page-backdrop page-backdrop--behind`，详情可叠加 `page-backdrop--detail`。背景固定于视口并标记 `aria-hidden="true"`，页头、页脚和前景内容均在背景之上。可用 [ResponsiveHeroBackdrop](../src/components/ResponsiveHeroBackdrop.astro) 接入响应式图片。媒体失败时回退到静态图或主题底色，减少动效时使用静态背景。检查浅暗主题及窄屏的前景可读性。

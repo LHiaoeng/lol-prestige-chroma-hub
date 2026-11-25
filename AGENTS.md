@@ -22,7 +22,8 @@
 ## 按任务读取
 
 - 新增或修改共享组件契约（含单一状态、图标或间距）前按[组件复刻规范](docs/antdv-next-component-replication.md)核对上游；交付源码依据、本站差异与实际验收结果。
-- 修改视觉或动效前查 [DESIGN.md](DESIGN.md) 和[前端规范](docs/frontend-design.md)相关段落；排版检查中英文桌面与手机。新增页面或调整布局、响应式按[页面模板](docs/page-templates.md)验收实页。
+- 新增页面或调整布局、响应式时，按[页面模板](docs/page-templates.md)选同类骨架，验收中英文桌面和手机实页。
+- 修改视觉样式或动效时查 [DESIGN.md](DESIGN.md) 的 Token 规范。接入共用组件或交互时查[前端规范](docs/frontend-design.md)对应条目。
 
 ## Agent skills
 
