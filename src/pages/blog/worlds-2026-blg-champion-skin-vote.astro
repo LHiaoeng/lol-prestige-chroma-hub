@@ -48,15 +48,15 @@ const votes: readonly Vote[] = [
     nameZh: 'Bin（上单）',
     launched: isZh ? '11 月 15 日 08:40' : 'Nov 15, 08:40',
     deadline: isZh ? '11 月 30 日 23:59 UTC+8' : 'Nov 30, 23:59 UTC+8',
-    total: isZh ? '约 267.2 万人' : '~2.67 million',
+    total: isZh ? '约 282.3 万人' : '~2.82 million',
     data: [
-      { label: 'Gwen', labelZh: '格温', pct: '52.9%' },
-      { label: 'Jax', labelZh: '贾克斯', pct: '41.4%' },
-      { label: 'Camille', labelZh: '卡蜜尔', pct: '5.7%' },
+      { label: 'Gwen', labelZh: '格温', pct: '53.8%' },
+      { label: 'Jax', labelZh: '贾克斯', pct: '40.6%' },
+      { label: 'Camille', labelZh: '卡蜜尔', pct: '5.6%' },
     ],
     note: isZh
-      ? '首日贾克斯领先，48 小时后格温反超并一路扩大优势。Bin 在回国直播中说过不选鳄鱼，理由是「不好看」。'
-      : 'Jax led on day one; Gwen overtook him after 48 hours and kept widening the gap. Bin said on stream he would not pick Renekton because "it looks ugly."',
+      ? '首日贾克斯领先，48 小时后格温反超并一路扩大优势，最终以 53.8% 锁定胜局。Bin 在回国直播中说过不选鳄鱼，理由是「不好看」。'
+      : 'Jax led on day one; Gwen overtook him after 48 hours and kept widening the gap, finishing at 53.8%. Bin said on stream he would not pick Renekton because "it looks ugly."',
     link: binVote,
     linkLabel: isZh ? 'Bin 的投票动态' : "Bin's poll post",
   },
@@ -65,16 +65,16 @@ const votes: readonly Vote[] = [
     nameZh: 'Viper（下路）',
     launched: isZh ? '11 月 18 日 16:44' : 'Nov 18, 16:44',
     deadline: isZh ? '11 月 30 日 23:59 UTC+8' : 'Nov 30, 23:59 UTC+8',
-    total: isZh ? '约 47.3 万人' : '~473,000',
+    total: isZh ? '约 66.9 万人' : '~669,000',
     data: [
-      { label: 'Ezreal', labelZh: '伊泽瑞尔', pct: '43.7%' },
-      { label: 'Cassiopeia', labelZh: '卡西奥佩娅', pct: '42.5%' },
-      { label: 'Lucian', labelZh: '卢锡安', pct: '7.6%' },
-      { label: 'Ashe', labelZh: '艾希', pct: '6.2%' },
+      { label: 'Ezreal', labelZh: '伊泽瑞尔', pct: '44.4%' },
+      { label: 'Cassiopeia', labelZh: '卡西奥佩娅', pct: '40.6%' },
+      { label: 'Lucian', labelZh: '卢锡安', pct: '8.2%' },
+      { label: 'Ashe', labelZh: '艾希', pct: '6.7%' },
     ],
     note: isZh
-      ? '开票当天蛇女大幅领先，一天后伊泽瑞尔以 43.7% 反超，两者相差约 1.2 个百分点。Viper 本届世界赛四场伊泽瑞尔全胜。'
-      : 'Cassiopeia led heavily on launch day; Ezreal flipped to 43.7% a day later, a gap of about 1.2 points. Viper went 4-0 on Ezreal at Worlds.',
+      ? '开票当天蛇女大幅领先，一天后伊泽瑞尔反超并最终拉开到 3.8 个百分点。Viper 本届世界赛四场伊泽瑞尔全胜。'
+      : 'Cassiopeia led heavily on launch day; Ezreal flipped ahead and the gap widened to 3.8 points at close. Viper went 4-0 on Ezreal at Worlds.',
     link: viperVote,
     linkLabel: isZh ? 'Viper 的投票动态' : "Viper's poll post",
   },
@@ -83,12 +83,12 @@ const votes: readonly Vote[] = [
     nameZh: 'Knight（中单 · FMVP）',
     launched: isZh ? '11 月 15 日 11:46' : 'Nov 15, 11:46',
     deadline: isZh ? '11 月 30 日 23:59 UTC+8' : 'Nov 30, 23:59 UTC+8',
-    total: isZh ? '约 67.5 万人' : '~675,000',
+    total: isZh ? '约 78.2 万人' : '~782,000',
     data: [
-      { label: 'Orianna', labelZh: '奥莉安娜', pct: '36.7%' },
-      { label: 'Ahri', labelZh: '阿狸', pct: '25.9%' },
-      { label: 'Locke', labelZh: '洛克', pct: '23.0%' },
-      { label: 'Akali', labelZh: '阿卡丽', pct: '14.4%' },
+      { label: 'Orianna', labelZh: '奥莉安娜', pct: '35.8%' },
+      { label: 'Ahri', labelZh: '阿狸', pct: '27.1%' },
+      { label: 'Locke', labelZh: '洛克', pct: '22.8%' },
+      { label: 'Akali', labelZh: '阿卡丽', pct: '14.3%' },
     ],
     note: isZh
       ? '投票结果不具约束力。据新浪新闻报道，Knight 在直播中表示阿狸基本确定，第二款更倾向洛克——他觉得发条「选就赢」但自己不喜欢，皮肤也已经很多。'
@@ -104,12 +104,12 @@ const votes: readonly Vote[] = [
     nameZh: 'Xun（打野）',
     launched: isZh ? '11 月 15 日 17:29' : 'Nov 15, 17:29',
     deadline: isZh ? '11 月 30 日 23:59 UTC+8' : 'Nov 30, 23:59 UTC+8',
-    total: isZh ? '约 30.7 万人' : '~307,000',
+    total: isZh ? '约 41.7 万人' : '~417,000',
     data: [
-      { label: 'Wukong', labelZh: '孙悟空', pct: '39.5%' },
-      { label: 'Qiyana', labelZh: '奇亚娜', pct: '31.3%' },
-      { label: 'Jarvan IV', labelZh: '皇子', pct: '14.3%' },
-      { label: 'Vi', labelZh: '蔚', pct: '9.6%' },
+      { label: 'Wukong', labelZh: '孙悟空', pct: '39.0%' },
+      { label: 'Qiyana', labelZh: '奇亚娜', pct: '33.7%' },
+      { label: 'Jarvan IV', labelZh: '皇子', pct: '12.8%' },
+      { label: 'Vi', labelZh: '蔚', pct: '9.2%' },
       { label: 'Lee Sin', labelZh: '盲僧', pct: '5.3%' },
     ],
     note: isZh
@@ -123,10 +123,10 @@ const votes: readonly Vote[] = [
     nameZh: 'On（辅助）',
     launched: isZh ? '11 月 17 日 10:58' : 'Nov 17, 10:58',
     deadline: isZh ? '11 月 30 日 23:59 UTC+8' : 'Nov 30, 23:59 UTC+8',
-    total: isZh ? '约 26.9 万人' : '~269,000',
+    total: isZh ? '约 40.5 万人' : '~405,000',
     data: [
-      { label: 'Neeko', labelZh: '妮蔻', pct: '68.6%' },
-      { label: 'Lulu', labelZh: '露露', pct: '31.4%' },
+      { label: 'Neeko', labelZh: '妮蔻', pct: '69.1%' },
+      { label: 'Lulu', labelZh: '露露', pct: '30.9%' },
     ],
     note: isZh
       ? '妮蔻大幅领先。决赛最后一把 On 的妮蔻多次多人大招开团，是投票之外更有说服力的拉票。'
@@ -212,7 +212,7 @@ const pools: readonly Pool[] = [
 const faqEntries = isZh ? [
   {
     question: '投票结果能决定冠军皮肤吗？',
-    answer: '不能。选手投票只反映粉丝偏好，最终英雄由选手和 Riot Games 共同确认。本届实际已经出现分歧：Knight 的投票里奥莉安娜以 36.7% 领先，但据新浪新闻报道，他在直播中表示自己不喜欢发条，更想选洛克。',
+    answer: '不能。选手投票只反映粉丝偏好，最终英雄由选手和 Riot Games 共同确认。本届实际已经出现分歧：Knight 的投票里奥莉安娜以 35.8% 领先，但据新浪新闻报道，他在直播中表示自己不喜欢发条，更想选洛克。',
   },
   {
     question: '为什么 Knight 有两款冠军皮肤？',
@@ -224,7 +224,7 @@ const faqEntries = isZh ? [
   },
   {
     question: '投票链接在哪里？',
-    answer: '五个投票都以投票卡片的形式内嵌在选手本人的 B 站动态（opus）里，本文「投票追踪」和文末链接区给出了直达动态地址，点开后即可看到投票卡片。B 站没有可直接打开的独立投票页，参与投票通常需要在 App 内完成。参与人数、截止时间和比例均由 B 站投票页面数据计算，抓取时间为 2026-11-19 16:08 UTC+8。',
+    answer: '五个投票都以投票卡片的形式内嵌在选手本人的 B 站动态（opus）里，本文「投票追踪」和文末链接区给出了直达动态地址，点开后即可看到投票卡片。B 站没有可直接打开的独立投票页，投票已于 11 月 30 日 23:59 UTC+8 结束，数据已封存。参与人数、截止时间和比例均由 B 站投票页面数据计算，抓取时间为 2026-12-01 11:39 UTC+8。',
   },
   {
     question: '冠军皮肤什么时候上架？',
@@ -233,7 +233,7 @@ const faqEntries = isZh ? [
 ] : [
   {
     question: 'Do the poll results decide the skins?',
-    answer: 'No. The votes only reflect fan preference; the players and Riot Games confirm the champions. This cycle already shows the gap: Orianna won Knight\'s poll with 36.7%, yet per Sina News he said on stream that he dislikes her and prefers Locke.',
+    answer: 'No. The votes only reflect fan preference; the players and Riot Games confirm the champions. This cycle already shows the gap: Orianna won Knight\'s poll with 35.8%, yet per Sina News he said on stream that he dislikes her and prefers Locke.',
   },
   {
     question: 'Why does Knight get two skins?',
@@ -245,7 +245,7 @@ const faqEntries = isZh ? [
   },
   {
     question: 'Where are the vote links?',
-    answer: 'Each poll is embedded as a vote card inside the player\'s own Bilibili opus post. The vote tracker and the link list at the end point straight to those posts; open one to see the vote card. Bilibili has no standalone public vote page, so casting a vote usually requires the app. Voter counts, deadlines and percentages all come from the Bilibili vote cards, captured at 2026-11-19 16:08 UTC+8.',
+    answer: 'Each poll is embedded as a vote card inside the player\'s own Bilibili opus post. The vote tracker and the link list at the end point straight to those posts; open one to see the vote card. Bilibili has no standalone public vote page. All five polls closed at 23:59 UTC+8 on November 30 and results are locked. Voter counts, deadlines and percentages all come from the Bilibili vote cards, captured at 2026-12-01 11:39 UTC+8.',
   },
   {
     question: 'When do the skins release?',
@@ -299,7 +299,7 @@ const jsonLd = [
     <header class="article-header">
       <p class="kicker">{isZh ? '全球总决赛 2026 · 投票追踪' : 'WORLDS 2026 · VOTE TRACKER'}</p>
       <h1>{isZh ? article.titleZh : article.titleEn}</h1>
-      <p class="article-deck">{isZh ? 'BLG 3-1 击败 GEN 拿下 S16 冠军后，五名首发全部在 B 站发起了冠军皮肤投票，再加上 FMVP 的额外名额，本届一共有六款皮肤要定。Bin 的格温以 52.9% 领先贾克斯 41.4%、约 267 万人参与；Viper 的伊泽瑞尔 43.7% 对蛇女 42.5%，相差约 1.2 个百分点；五个投票都要到 11 月 30 日 23:59 UTC+8 才截止。本文给出五个投票动态的直达链接、完整的候选英雄列表，以及小编会怎么选。' : 'After BLG beat GEN 3-1 to win S16, all five starters opened champion skin polls on Bilibili — and with the Finals MVP\'s extra slot, six skins are on the table. Bin\'s Gwen leads Jax 52.9% to 41.4% with around 2.67 million voters; Viper\'s Ezreal is ahead of Cassiopeia 43.7% to 42.5%, a gap of about 1.2 points; all five polls stay open until 23:59 UTC+8 on November 30. Here are direct links to all five poll posts, the full candidate lists, and how we would pick.'}</p>
+      <p class="article-deck">{isZh ? 'BLG 3-1 击败 GEN 拿下 S16 冠军后，五名首发全部在 B 站发起了冠军皮肤投票，再加上 FMVP 的额外名额，本届一共有六款皮肤要定。五个投票已于 11 月 30 日 23:59 UTC+8 截止，Bin 的格温以 53.8% 锁定，Viper 的伊泽瑞尔 44.4% 对蛇女 40.6%，Knight 的发条 35.8%、阿狸 27.1%、洛克 22.8%。本文给出五个投票动态的直达链接、完整的候选英雄列表，以及小编会怎么选。' : 'After BLG beat GEN 3-1 to win S16, all five starters opened champion skin polls on Bilibili — and with the Finals MVP\'s extra slot, six skins are on the table. All five polls closed at 23:59 UTC+8 on November 30. Bin\'s Gwen locked in at 53.8%; Viper\'s Ezreal finished 44.4% to Cassiopeia\'s 40.6%; Knight\'s poll put Orianna at 35.8%, Ahri 27.1%, Locke 22.8%. Here are direct links to all five poll posts, the full candidate lists, and how we would pick.'}</p>
       <p class="article-meta"><span>{isZh ? 'LoL Chroma Art 编辑团队' : 'LoL Chroma Art Editorial Team'}</span><span>·</span><time datetime={article.publishedAt}>{formatBlogDate(article.publishedAt, isZh ? 'zh' : 'en')}</time><span>·</span><span>{isZh ? `阅读约 ${article.readingMinutes} 分钟` : `${article.readingMinutes} min read`}</span></p>
     </header>
 
@@ -344,7 +344,7 @@ const jsonLd = [
 
     <section>
       <h2>{isZh ? '投票追踪' : 'Vote tracker'}</h2>
-      <p class="data-note">{isZh ? '数据获取时间：2026-11-19 16:08 UTC+8。参与人数、截止时间与各选项票数均取自 B 站投票页面，比例按选项票数计算并保留一位小数，之后仍会继续变化；五个投票均未结束，统一到 11 月 30 日 23:59 UTC+8 截止。' : 'Data captured at 2026-11-19 16:08 UTC+8. Voter counts, deadlines and option vote counts come from the Bilibili vote cards; percentages are calculated from those counts and shown to one decimal place, and will keep moving. All five polls close at 23:59 UTC+8 on November 30.'}</p>
+      <p class="data-note">{isZh ? '五个投票已于 11 月 30 日 23:59 UTC+8 结束。数据获取时间：2026-12-01 11:39 UTC+8。参与人数与各选项票数均取自 B 站投票页面，比例按选项票数计算并保留一位小数。' : 'All five polls closed at 23:59 UTC+8 on November 30. Data captured at 2026-12-01 11:39 UTC+8. Voter counts and option vote counts come from the Bilibili vote cards; percentages are calculated from those counts and shown to one decimal place.'}</p>
 
       <div class="vote-tracker">
         {votes.map((vote) => (
@@ -354,9 +354,9 @@ const jsonLd = [
               <span class="vote-launched">{isZh ? '发起' : 'Posted'}: {vote.launched}</span>
             </header>
             <p class="vote-total">
-              <span class="vote-status">{isZh ? '进行中' : 'Live'}</span>
+              <span class="vote-status">{isZh ? '已结束' : 'Closed'}</span>
               <span class="vote-total-count">{isZh ? '参与' : 'Votes'}: {vote.total}</span>
-              <span class="vote-deadline">{isZh ? `截至 ${vote.deadline}` : `Ends ${vote.deadline}`}</span>
+              <span class="vote-deadline">{isZh ? `已于 ${vote.deadline} 结束` : `Closed ${vote.deadline}`}</span>
             </p>
             <div class="vote-heroes">
               {vote.data.map((item) => (
@@ -402,10 +402,10 @@ const jsonLd = [
         <div class="take-item">
           <h4>{isZh ? 'Viper：伊泽瑞尔' : 'Viper: Ezreal'}</h4>
           {isZh ? <>
-            <p>蛇女和「Viper」这个名字有天然联系，开票当天也因此大幅领先，但伊泽瑞尔才是这届世界赛真正决定比赛的那个选择：四场全胜，大招击杀 Gumayusi 的飞机直接把 BLG 推进决赛。现在伊泽瑞尔 43.7% 反超蛇女 42.5%，票数也补上了这个论点。</p>
+            <p>蛇女和「Viper」这个名字有天然联系，开票当天也因此大幅领先，但伊泽瑞尔才是这届世界赛真正决定比赛的那个选择：四场全胜，大招击杀 Gumayusi 的飞机直接把 BLG 推进决赛。最终伊泽瑞尔 44.4% 对蛇女 40.6%，票数也补上了这个论点。</p>
             <p>皮肤终究是选手自己的。若 Viper 更看重名字梗，选蛇女也说得通，这不会是一个错的选择。</p>
           </> : <>
-            <p>Cassiopeia connects naturally to the "Viper" name and led heavily on launch day, but Ezreal is what actually decided games this Worlds: 4-0, including the ultimate that killed Gumayusi's Corki and pushed BLG into the final. Ezreal now leads 43.7% to 42.5%, and the vote has caught up to the argument.</p>
+            <p>Cassiopeia connects naturally to the "Viper" name and led heavily on launch day, but Ezreal is what actually decided games this Worlds: 4-0, including the ultimate that killed Gumayusi's Corki and pushed BLG into the final. Ezreal finished 44.4% to Cassiopeia's 40.6%, and the vote caught up to the argument.</p>
             <p>The skin belongs to the player, though. If Viper prefers the name pun, Cassiopeia is a defensible pick, not a wrong one.</p>
           </>}
         </div>
@@ -413,10 +413,10 @@ const jsonLd = [
         <div class="take-item">
           <h4>{isZh ? 'Knight：第二款选洛克' : 'Knight: Locke for the second skin'}</h4>
           {isZh ? <>
-            <p>据<a href="https://www.sina.cn/news/detail/5365977089049778.html" target="_blank" rel="noreferrer">新浪新闻</a>报道，Knight 在直播中表示阿狸基本确定，所以真正的悬念是 FMVP 多出来的那一款。粉丝投票把奥莉安娜顶到 36.7%，但 Knight 在同一场直播里说得很直白：不喜欢这个英雄，只是「选就赢」，而且发条皮肤已经太多。</p>
+            <p>据<a href="https://www.sina.cn/news/detail/5365977089049778.html" target="_blank" rel="noreferrer">新浪新闻</a>报道，Knight 在直播中表示阿狸基本确定，所以真正的悬念是 FMVP 多出来的那一款。粉丝投票把奥莉安娜顶到 35.8%，但 Knight 在同一场直播里说得很直白：不喜欢这个英雄，只是「选就赢」，而且发条皮肤已经太多。</p>
             <p>洛克是今年上线的德玛西亚刺客，也是 Knight 的绝活之一，还没有任何皮肤系列，设计上几乎是一张白纸。一个新英雄配一款冠军皮肤，比给已有十几款皮肤的发条再添一件更有记忆点。</p>
           </> : <>
-            <p>Per <a href="https://www.sina.cn/news/detail/5365977089049778.html" target="_blank" rel="noreferrer">Sina News</a>, Knight said Ahri is essentially settled, so the real question is the Finals MVP's extra slot. Fans pushed Orianna to 36.7%, but in the same stream he was blunt: he does not like the champion, he just wins on her, and she already has plenty of skins.</p>
+            <p>Per <a href="https://www.sina.cn/news/detail/5365977089049778.html" target="_blank" rel="noreferrer">Sina News</a>, Knight said Ahri is essentially settled, so the real question is the Finals MVP's extra slot. Fans pushed Orianna to 35.8%, but in the same stream he was blunt: he does not like the champion, he just wins on her, and she already has plenty of skins.</p>
             <p>Locke is this year's Demacian assassin and one of Knight's signature picks, with no skinline at all — essentially a blank canvas. A new champion getting a Worlds skin lands harder than another Orianna.</p>
           </>}
         </div>
@@ -424,18 +424,18 @@ const jsonLd = [
         <div class="take-item">
           <h4>{isZh ? 'Xun：孙悟空' : 'Xun: Wukong'}</h4>
           {isZh ? <>
-            <p>投票已经给出答案：猴子 39.5%，奇亚娜 31.3%，皇子 14.3%。蔚虽然有 9.6%，但 2024 年 Oner 已经拿过一款蔚的冠军皮肤，再选一次会撞车。孙悟空是 LPL 赛区的标志性英雄，配上 Xun 的第一次夺冠，情感分和设计空间都不缺。</p>
+            <p>投票已经给出答案：猴子 39.0%，奇亚娜 33.7%，皇子 12.8%。蔚虽然有 9.2%，但 2024 年 Oner 已经拿过一款蔚的冠军皮肤，再选一次会撞车。孙悟空是 LPL 赛区的标志性英雄，配上 Xun 的第一次夺冠，情感分和设计空间都不缺。</p>
           </> : <>
-            <p>The vote answered it: Wukong 39.5%, Qiyana 31.3%, Jarvan IV 14.3%. Vi sits at 9.6% and already has Oner's 2024 Worlds skin, so a repeat would collide. Wukong is an LPL icon, and pairing him with Xun's first title carries both sentiment and design room.</p>
+            <p>The vote answered it: Wukong 39.0%, Qiyana 33.7%, Jarvan IV 12.8%. Vi sits at 9.2% and already has Oner's 2024 Worlds skin, so a repeat would collide. Wukong is an LPL icon, and pairing him with Xun's first title carries both sentiment and design room.</p>
           </>}
         </div>
 
         <div class="take-item">
           <h4>{isZh ? 'On：妮蔻' : 'On: Neeko'}</h4>
           {isZh ? <>
-            <p>妮蔻以 68.6% 拿下投票，票数差距比其余四人都大。露露是稳定的保护型辅助，但冠军皮肤更看重「名场面」——On 在决赛用妮蔻开出的多人大招，正是那类会被反复剪进集锦的镜头。妮蔻本身也没有世界赛皮肤。</p>
+            <p>妮蔻以 69.1% 拿下投票，票数差距比其余四人都大。露露是稳定的保护型辅助，但冠军皮肤更看重「名场面」——On 在决赛用妮蔻开出的多人大招，正是那类会被反复剪进集锦的镜头。妮蔻本身也没有世界赛皮肤。</p>
           </> : <>
-            <p>Neeko won 68.6% of the vote, a wider margin than any other race. Lulu is the steady enchanter, but champion skins lean on highlight moments — On's multi-target Neeko engages in the final are exactly the clips that get replayed. Neeko also has no Worlds skin.</p>
+            <p>Neeko won 69.1% of the vote, a wider margin than any other race. Lulu is the steady enchanter, but champion skins lean on highlight moments — On's multi-target Neeko engages in the final are exactly the clips that get replayed. Neeko also has no Worlds skin.</p>
           </>}
         </div>
       </div>
