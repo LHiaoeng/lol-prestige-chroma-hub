@@ -50,8 +50,8 @@ describe('blog article metadata', () => {
     expect(blogArticles[1]).toMatchObject({
       slug: 'worlds-2026-blg-champion-skin-vote',
       href: '/blog/worlds-2026-blg-champion-skin-vote/',
-      titleEn: "BLG Worlds 2026 Champion Skin Vote: Tracking the Races",
-      titleZh: 'BLG 2026 冠军皮肤投票追踪：五名选手，五个悬念',
+      titleEn: 'BLG 2026 Champion Skin Vote Results',
+      titleZh: 'BLG 2026 冠军皮肤投票结果',
       publishedAt: '2026-11-19',
       coverUrl: '/img/blog/worlds-2026-blg-champion-cover.jpg',
       category: 'analysis',

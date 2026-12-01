@@ -224,7 +224,7 @@ const faqEntries = isZh ? [
   },
   {
     question: '投票链接在哪里？',
-    answer: '五个投票都以投票卡片的形式内嵌在选手本人的 B 站动态（opus）里，本文「投票追踪」和文末链接区给出了直达动态地址，点开后即可看到投票卡片。B 站没有可直接打开的独立投票页，投票已于 11 月 30 日 23:59 UTC+8 结束，数据已封存。参与人数、截止时间和比例均由 B 站投票页面数据计算，抓取时间为 2026-12-01 11:39 UTC+8。',
+    answer: '五个投票都以投票卡片的形式内嵌在选手本人的 B 站动态（opus）里，本文「投票结果」和文末链接区给出了直达动态地址，点开后即可看到投票卡片。B 站没有可直接打开的独立投票页，投票已于 11 月 30 日 23:59 UTC+8 结束，数据已封存。参与人数、截止时间和比例均由 B 站投票页面数据计算，抓取时间为 2026-12-01 11:39 UTC+8。',
   },
   {
     question: '冠军皮肤什么时候上架？',
@@ -245,7 +245,7 @@ const faqEntries = isZh ? [
   },
   {
     question: 'Where are the vote links?',
-    answer: 'Each poll is embedded as a vote card inside the player\'s own Bilibili opus post. The vote tracker and the link list at the end point straight to those posts; open one to see the vote card. Bilibili has no standalone public vote page. All five polls closed at 23:59 UTC+8 on November 30 and results are locked. Voter counts, deadlines and percentages all come from the Bilibili vote cards, captured at 2026-12-01 11:39 UTC+8.',
+    answer: 'Each poll is embedded as a vote card inside the player\'s own Bilibili opus post. The vote results and the link list at the end point straight to those posts; open one to see the vote card. Bilibili has no standalone public vote page. All five polls closed at 23:59 UTC+8 on November 30 and results are locked. Voter counts, deadlines and percentages all come from the Bilibili vote cards, captured at 2026-12-01 11:39 UTC+8.',
   },
   {
     question: 'When do the skins release?',
@@ -297,7 +297,7 @@ const jsonLd = [
 
   <article class="blog-article">
     <header class="article-header">
-      <p class="kicker">{isZh ? '全球总决赛 2026 · 投票追踪' : 'WORLDS 2026 · VOTE TRACKER'}</p>
+      <p class="kicker">{isZh ? '全球总决赛 2026 · 投票结果' : 'WORLDS 2026 · VOTE RESULTS'}</p>
       <h1>{isZh ? article.titleZh : article.titleEn}</h1>
       <p class="article-deck">{isZh ? 'BLG 3-1 击败 GEN 拿下 S16 冠军后，五名首发全部在 B 站发起了冠军皮肤投票，再加上 FMVP 的额外名额，本届一共有六款皮肤要定。五个投票已于 11 月 30 日 23:59 UTC+8 截止，Bin 的格温以 53.8% 锁定，Viper 的伊泽瑞尔 44.4% 对蛇女 40.6%，Knight 的发条 35.8%、阿狸 27.1%、洛克 22.8%。本文给出五个投票动态的直达链接、完整的候选英雄列表，以及小编会怎么选。' : 'After BLG beat GEN 3-1 to win S16, all five starters opened champion skin polls on Bilibili — and with the Finals MVP\'s extra slot, six skins are on the table. All five polls closed at 23:59 UTC+8 on November 30. Bin\'s Gwen locked in at 53.8%; Viper\'s Ezreal finished 44.4% to Cassiopeia\'s 40.6%; Knight\'s poll put Orianna at 35.8%, Ahri 27.1%, Locke 22.8%. Here are direct links to all five poll posts, the full candidate lists, and how we would pick.'}</p>
       <p class="article-meta"><span>{isZh ? 'LoL Chroma Art 编辑团队' : 'LoL Chroma Art Editorial Team'}</span><span>·</span><time datetime={article.publishedAt}>{formatBlogDate(article.publishedAt, isZh ? 'zh' : 'en')}</time><span>·</span><span>{isZh ? `阅读约 ${article.readingMinutes} 分钟` : `${article.readingMinutes} min read`}</span></p>
@@ -343,7 +343,7 @@ const jsonLd = [
     </section>
 
     <section>
-      <h2>{isZh ? '投票追踪' : 'Vote tracker'}</h2>
+      <h2>{isZh ? '投票结果' : 'Vote results'}</h2>
       <p class="data-note">{isZh ? '五个投票已于 11 月 30 日 23:59 UTC+8 结束。数据获取时间：2026-12-01 11:39 UTC+8。参与人数与各选项票数均取自 B 站投票页面，比例按选项票数计算并保留一位小数。' : 'All five polls closed at 23:59 UTC+8 on November 30. Data captured at 2026-12-01 11:39 UTC+8. Voter counts and option vote counts come from the Bilibili vote cards; percentages are calculated from those counts and shown to one decimal place.'}</p>
 
       <div class="vote-tracker">

@@ -73,8 +73,8 @@ export const blogArticles: readonly BlogArticle[] = [
   {
     slug: 'worlds-2026-blg-champion-skin-vote',
     href: '/blog/worlds-2026-blg-champion-skin-vote/',
-    titleEn: "BLG Worlds 2026 Champion Skin Vote: Tracking the Races",
-    titleZh: 'BLG 2026 冠军皮肤投票追踪：五名选手，五个悬念',
+    titleEn: 'BLG 2026 Champion Skin Vote Results',
+    titleZh: 'BLG 2026 冠军皮肤投票结果',
     summaryEn: "After beating GEN 3-1 to win the 2026 World Championship, all five BLG starters opened champion skin polls on Bilibili — and Finals MVP Knight gets an extra slot, bringing the total to six skins. All polls closed November 30: Bin's Gwen 53.8%, Viper's Ezreal 44.4% to Cassiopeia 40.6%, Knight's Orianna 35.8% with Ahri 27.1% and Locke 22.8%. We list every poll link, the full candidate pool, and how we would pick.",
     summaryZh: 'BLG 3-1 击败 GEN 拿下 S16 冠军后，五名首发全部在 B 站发起了冠军皮肤投票，加上 FMVP 的额外名额共六款。五个投票已于 11 月 30 日 23:59 UTC+8 截止：Bin 的格温 53.8%，Viper 的伊泽瑞尔 44.4% 对蛇女 40.6%，Knight 的发条 35.8%、阿狸 27.1%、洛克 22.8%。本文给出五个投票动态链接、完整候选英雄列表，以及小编会怎么选。',
     publishedAt: '2026-11-19',
