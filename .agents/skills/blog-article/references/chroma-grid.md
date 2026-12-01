@@ -15,7 +15,7 @@ import BlogChromaGrid from '../../components/BlogChromaGrid.astro';
 </BlogChromaGrid>
 ```
 
-`BlogChromaGrid` 的 `columns` 只能是 `3` 或 `6`，默认 `6`；移动端统一为两列。三款同主题、需要更宽展示时使用 `columns={3}`。
+`BlogChromaGrid` 默认 6 列，移动端统一为两列，卡片尺寸与皮肤详情页的臻彩网格保持一致。所有文章一律使用默认 6 列，不传 `columns`；不要再使用 `columns={3}` 放大卡片。
 
 ## 活动专属标签与占位卡
 
