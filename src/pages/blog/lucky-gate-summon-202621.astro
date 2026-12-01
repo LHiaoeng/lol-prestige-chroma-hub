@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BlogAdjacentNavigation from '../../components/BlogAdjacentNavigation.astro';
+import BlogPrestigeChromaCard from '../../components/BlogPrestigeChromaCard.astro';
+import BlogChromaGrid from '../../components/BlogChromaGrid.astro';
+import { blogArticles, formatBlogDate } from '../../blog/articles';
+import { catalog } from '../../data/catalog';
+import type { Chroma } from '../../domain/chroma';
+import { localizedPath, resolveLocale, type Locale } from '../../i18n/config';
+import { SITE } from '../../seo/site';
+
+interface Props { locale?: Locale }
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const isZh = locale === 'zh-cn';
+const article = blogArticles.find((entry) => entry.slug === 'lucky-gate-summon-202621');
+if (!article) throw new Error('Lucky Gate Session 202621 article metadata is missing');
+const title = `${isZh ? article.titleZh : article.titleEn} | ${SITE.name}`;
+const description = isZh ? article.summaryZh : article.summaryEn;
+const canonical = new URL(localizedPath(locale, article.href), SITE.origin).toString();
+const homeUrl = new URL(localizedPath(locale, '/'), SITE.origin).toString();
+const blogUrl = new URL(localizedPath(locale, '/blog/'), SITE.origin).toString();
+
+const sourceUrl = 'https://lol.qq.com/news/detail.shtml?docid=4075329591791499783';
+const eventUrl = 'https://lol.qq.com/act/a202611201416prizewheel/index.html';
+
+const yunaraChroma = catalog.find((c) => c.heroId === '804' && c.skinNameEn === 'Spirit Blossom Springs Yunara' && c.nameEn?.includes('Sapphire'));
+const dianaChroma = catalog.find((c) => c.heroId === '131' && c.skinNameEn === 'Eternal Aspect Diana' && c.nameEn?.includes('Rose Quartz'));
+const leonaChroma = catalog.find((c) => c.heroId === '89' && c.skinNameEn === 'Eternal Aspect Leona' && c.nameEn?.includes('Rose Quartz'));
+const catalogChromas: Chroma[] = [yunaraChroma, dianaChroma, leonaChroma].filter((c): c is Chroma => c != null);
+
+const mythicSkinUrl = `${localizedPath(locale, '/skins/detail/')}?id=157087&champion=157`;
+
+const chromaHref = (chroma?: Chroma) => chroma ? localizedPath(locale, `/chromas/${chroma.slug}/`) : localizedPath(locale, '/prestige-chromas/');
+const championHref = (id: number) => `${localizedPath(locale, '/champions/detail/')}?id=${id}&channel=latest`;
+const skinlineHref = (id: number) => `${localizedPath(locale, '/skinlines/detail/')}?id=${id}`;
+const universeHref = (id: number) => `${localizedPath(locale, '/universes/detail/')}?id=${id}`;
+
+const faqEntries = isZh ? [
+  { question: '幸运之门·召唤活动是第几期？什么时候开始和结束？', answer: '本期是幸运之门系列的第 202621 期，2026 年 12 月 1 日上线，持续至 12 月 31 日 23:59，在国服限时开放。' },
+  { question: '莲华温泉 芸阿娜 雪落收录进图鉴了吗？', answer: '已经收录。它是 26.22 版本新增的钻石臻彩，上方卡片可直接进入它的详情页。永恒星灵 黛安娜 晦月与永恒星灵 蕾欧娜 斜阳也均已在目录中。' },
+  { question: '创世 黑夜使者 亚索是臻彩吗？', answer: '不是。创世 黑夜使者 亚索是一款神话品质的完整皮肤，玩家不需要先拥有另一款皮肤就能使用，和依附于基础皮肤的臻彩或普通炫彩不是同一个层级。' },
+  { question: '永恒星灵 黛安娜 晦月和永恒星灵 蕾欧娜 斜阳是首次出现吗？', answer: '两款永恒星灵臻彩都在 26.22 版本进入臻彩体系，分类为普通臻彩（非钻石档位），本期随幸运之门召唤开放获取。' },
+] : [
+  { question: 'Which Lucky Gate session is this, and when does it start and end?', answer: 'This is Session 202621 of the Lucky Gate series; it opened on December 1, 2026 and runs through December 31, 2026 (23:59) on the Chinese server.' },
+  { question: 'Is Spirit Blossom Springs Yunara (Sapphire) in the archive?', answer: 'Yes. It is a Diamond prestige chroma added in Patch 26.22 — the card above links straight to its detail page. Eternal Aspect Diana (Rose Quartz) and Eternal Aspect Leona (Rose Quartz) are also in the archive.' },
+  { question: 'Is Genesis Nightbringer Yasuo a prestige chroma?', answer: 'No. Genesis Nightbringer Yasuo is a mythic-tier complete skin. It does not require a base skin the way a chroma does.' },
+  { question: 'Are Eternal Aspect Diana (Rose Quartz) and Eternal Aspect Leona (Rose Quartz) obtainable for the first time here?', answer: 'Both entered the prestige system in Patch 26.22 as standard (non-Diamond) prestige chromas; this session makes them available through the Lucky Gate wheel.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: isZh ? article.titleZh : article.titleEn,
+    description, image: `${SITE.origin}${article.coverUrl}`, datePublished: article.publishedAt,
+    dateModified: article.publishedAt, mainEntityOfPage: canonical,
+    inLanguage: isZh ? 'zh-CN' : 'en', articleSection: isZh ? '英雄联盟臻彩' : 'League of Legends Prestige Chroma',
+    author: { '@type': 'Organization', name: 'LoL Chroma Art Editorial Team', url: homeUrl },
+    publisher: { '@type': 'Organization', name: SITE.name, url: homeUrl },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isZh ? '首页' : 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: isZh ? '博客' : 'Blog', item: blogUrl },
+      { '@type': 'ListItem', position: 3, name: isZh ? article.titleZh : article.titleEn, item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question', name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
+---
+<BaseLayout {title} {description} {canonical} image={article.coverUrl} ogType="article" publishedTime={article.publishedAt} modifiedTime={article.publishedAt} {jsonLd} {locale} adPlacement="editorial-article">
+  <Breadcrumb article {locale} items={[
+    { title: isZh ? '首页' : 'Home', href: localizedPath(locale, '/') },
+    { title: isZh ? '博客' : 'Blog', href: localizedPath(locale, '/blog/') },
+    { title: isZh ? '幸运之门·召唤' : 'Lucky Gate Summoning' },
+  ]} />
+
+  {!isZh && <article class="blog-article">
+    <header class="article-header">
+      <p class="kicker">LOL PRESTIGE CHROMA SUMMON EVENT</p>
+      <h1>{article.titleEn}</h1>
+      <p class="article-deck">The Lucky Gate summoning event (Session 202621) runs December 1 – 31, 2026 on the Chinese server, with a 3 RMB first summon. Three Patch 26.22 prestige chromas headline the wheel — <a href={chromaHref(yunaraChroma)}>Spirit Blossom Springs Yunara (Sapphire)</a>, <a href={chromaHref(dianaChroma)}>Eternal Aspect Diana (Rose Quartz)</a>, and <a href={chromaHref(leonaChroma)}>Eternal Aspect Leona (Rose Quartz)</a> — alongside the mythic <a href={mythicSkinUrl}>Genesis Nightbringer Yasuo</a> skin.</p>
+      <p class="article-meta">
+        <span>By LoL Chroma Art Editorial Team</span><span>·</span>
+        <time datetime={article.publishedAt}>{formatBlogDate(article.publishedAt, 'en')}</time>
+        <span>·</span>
+        <span>{article.readingMinutes} min read</span>
+      </p>
+    </header>
+
+    <figure class="article-hero">
+      <img src={article.coverUrl} data-alt-en={article.coverAltEn} data-alt-zh={article.coverAltZh} data-fallback="/placeholder.svg" data-placeholder="/placeholder.svg" alt={article.coverAltEn} width="1920" height="1080" loading="eager" decoding="async" />
+      <figcaption>Spirit Blossom Springs Yunara (Sapphire), one of three Patch 26.22 prestige chromas in the wheel.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Three Patch 26.22 prestige chromas and one mythic skin</h2>
+      <p>The official announcement names four headline rewards. Three are <a href={localizedPath(locale, '/blog/what-are-prestige-chromas/')}>prestige chromas</a> — all added in Patch 26.22 and now in our archive; the fourth is a complete skin rather than a <a href={localizedPath(locale, '/blog/what-are-chroma-skins/')}>chroma</a>. This is Session 202621 of the Lucky Gate series, following the <a href={localizedPath(locale, '/blog/lucky-gate-summon-202620/')}>Session 202620 wheel</a> that closed on November 5.</p>
+      <BlogChromaGrid>
+        {catalogChromas.map((chroma) => <BlogPrestigeChromaCard chroma={chroma} {locale} />)}
+      </BlogChromaGrid>
+      <p><a href={chromaHref(yunaraChroma)}><strong>Spirit Blossom Springs Yunara (Sapphire)</strong></a> is a Diamond prestige chroma from the Patch 26.22 batch, now catalogued with its own detail page. <a href={chromaHref(dianaChroma)}><strong>Eternal Aspect Diana (Rose Quartz)</strong></a> and <a href={chromaHref(leonaChroma)}><strong>Eternal Aspect Leona (Rose Quartz)</strong></a> also arrived in the <a href={localizedPath(locale, '/blog/patch-26-22-prestige-chromas/')}>Patch 26.22 batch</a> &mdash; two Rose Quartz colourways from the <a href={skinlineHref(222)}>Eternal Aspects skinline</a>, under the <a href={universeHref(64)}>Ages of Runeterra universe</a>. All three joined the prestige system in Patch 26.22 and appear in this session&rsquo;s wheel.</p>
+      <p>The remaining headline reward is not a chroma:</p>
+      <ul>
+        <li><a href={mythicSkinUrl}><strong>Genesis Nightbringer Yasuo</strong></a> &mdash; a mythic-tier skin for <a href={championHref(157)}>Yasuo</a> from the Nightbringer line. It is a complete skin, so it does not require a base skin the way a chroma does.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How the Lucky Gate wheel works</h2>
+      <p>Lucky Gate sessions use a self-select prize pool and a ticket-round structure: before summoning, players pick which rewards go into the pool, and drawing a round ticket advances the wheel while granting a random super reward. Sessions traditionally open with a discounted first summon &mdash; this session sets that to 3 RMB. Each session has its own pool, draw price, and drop rates &mdash; the official announcement and event page for this session are the source for the exact costs and probabilities, so plan around those rather than the numbers from earlier sessions.</p>
+    </section>
+
+    <section>
+      <h2>Event dates and what to check before summoning</h2>
+      <p>This Lucky Gate wheel closes on December 31, 2026 at 23:59. It follows the previous Session 202620 wheel, which ended November 5, and each session keeps its own pool and draw pricing. Check the official event page for the live prize pool and any concurrent promotions before planning a budget.</p>
+    </section>
+
+    <section class="faq">
+      <h2>FAQ</h2>
+      {faqEntries.map((entry) => <details><summary set:html={entry.question}></summary><p set:html={entry.answer}></p></details>)}
+    </section>
+
+    <aside class="official-sources" aria-label="Official sources">
+      <strong>Official sources</strong>
+      <ul>
+        <li><a class="official-source-link" href={sourceUrl} target="_blank" rel="noreferrer">Lucky Gate Summoning announcement &mdash; LoL Official Site</a></li>
+        <li><a class="official-source-link" href={eventUrl} target="_blank" rel="noreferrer">Lucky Gate Summoning event page &mdash; LoL Official Site</a></li>
+      </ul>
+    </aside>
+  </article>}
+
+  {isZh && <article class="blog-article">
+    <header class="article-header">
+      <p class="kicker">LOL 臻彩召唤活动</p>
+      <h1>{article.titleZh}</h1>
+      <p class="article-deck">2026 年 12 月 1 日至 12 月 31 日，幸运之门·召唤活动（第 202621 期）限时上线，首次召唤 3 元。三款 26.22 版本臻彩领衔奖池：<a href={chromaHref(yunaraChroma)}>莲华温泉 芸阿娜 雪落</a>、<a href={chromaHref(dianaChroma)}>永恒星灵 黛安娜 晦月</a>与<a href={chromaHref(leonaChroma)}>永恒星灵 蕾欧娜 斜阳</a>，另含神话皮肤<a href={mythicSkinUrl}>创世 黑夜使者 亚索</a>。</p>
+      <p class="article-meta">
+        <span>LoL Chroma Art 编辑团队</span><span>·</span>
+        <time datetime={article.publishedAt}>{formatBlogDate(article.publishedAt, 'zh')}</time>
+        <span>·</span>
+        <span>阅读约 {article.readingMinutes} 分钟</span>
+      </p>
+    </header>
+
+    <figure class="article-hero">
+      <img src={article.coverUrl} data-alt-en={article.coverAltEn} data-alt-zh={article.coverAltZh} data-fallback="/placeholder.svg" data-placeholder="/placeholder.svg" alt={article.coverAltZh} width="1920" height="1080" loading="eager" decoding="async" />
+      <figcaption>莲华温泉 芸阿娜 雪落，本期幸运之门三款 26.22 版本臻彩之一。</figcaption>
+    </figure>
+
+    <section>
+      <h2>三款 26.22 版本臻彩，外加一款神话皮肤</h2>
+      <p>官方公告列出了四项重点奖励。其中三款是 26.22 版本新增、现已收录本站目录的<a href={localizedPath(locale, '/blog/what-are-prestige-chromas/')}>臻彩</a>；第四项是一款完整皮肤，不是<a href={localizedPath(locale, '/blog/what-are-chroma-skins/')}>炫彩</a>。本期是幸运之门系列的第 202621 期，接续 11 月 5 日结束的<a href={localizedPath(locale, '/blog/lucky-gate-summon-202620/')}>第 202620 期</a>。</p>
+      <BlogChromaGrid>
+        {catalogChromas.map((chroma) => <BlogPrestigeChromaCard chroma={chroma} {locale} />)}
+      </BlogChromaGrid>
+      <p><a href={chromaHref(yunaraChroma)}><strong>莲华温泉 芸阿娜 雪落</strong></a>是 26.22 版本新增的钻石臻彩，现已收录图鉴并拥有独立详情页。<a href={chromaHref(dianaChroma)}><strong>永恒星灵 黛安娜 晦月</strong></a>与<a href={chromaHref(leonaChroma)}><strong>永恒星灵 蕾欧娜 斜阳</strong></a>同样来自<a href={localizedPath(locale, '/blog/patch-26-22-prestige-chromas/')}>26.22 版本批次</a>——两款粉晶配色，属于<a href={skinlineHref(222)}>永恒星灵系列</a>，隶属<a href={universeHref(64)}>符文之地时代宇宙</a>。三款臻彩都在 26.22 版本进入臻彩体系，并随本期幸运之门召唤开放获取。</p>
+      <p>剩余一项重点奖励不是臻彩：</p>
+      <ul>
+        <li><a href={mythicSkinUrl}><strong>创世 黑夜使者 亚索</strong></a> — 黑夜使者系列的神话品质完整皮肤，不像炫彩那样需要先拥有基础皮肤。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>幸运之门玩法：自选奖池与门票轮次</h2>
+      <p>幸运之门系列采用自选奖池加门票轮次的结构：召唤前可以自行选择奖池内的奖励，抽中本轮门票后会获得一个幸运之门超级奖励并进入下一轮；系列活动通常以优惠价开启首次召唤，本期首次召唤 3 元。每一期的奖池、召唤价格和概率都独立设置，本期具体费用与掉率以官方公告和活动页面为准，不要直接套用往期数字。</p>
+    </section>
+
+    <section>
+      <h2>活动时间与召唤前须知</h2>
+      <p>本期幸运之门·召唤持续到 2026 年 12 月 31 日 23:59，接续 11 月 5 日结束的第 202620 期，两期奖池与召唤价格各自独立。具体奖池与同期活动以官方活动页面为准，规划预算前建议先核对当期页面。</p>
+    </section>
+
+    <section class="faq">
+      <h2>常见问题解答</h2>
+      {faqEntries.map((entry) => <details><summary set:html={entry.question}></summary><p set:html={entry.answer}></p></details>)}
+    </section>
+
+    <aside class="official-sources" aria-label="官方来源">
+      <strong>官方来源</strong>
+      <ul>
+        <li><a class="official-source-link" href={sourceUrl} target="_blank" rel="noreferrer">幸运之门·召唤活动公告 — 英雄联盟官网</a></li>
+        <li><a class="official-source-link" href={eventUrl} target="_blank" rel="noreferrer">幸运之门·召唤活动页面 — 英雄联盟官网</a></li>
+      </ul>
+    </aside>
+  </article>}
+
+  <BlogAdjacentNavigation currentSlug={article.slug} {locale} />
+</BaseLayout>
