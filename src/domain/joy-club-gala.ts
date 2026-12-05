@@ -76,4 +76,14 @@ export const joyClubPeakGalaSessions: readonly JoyClubPeakGalaSession[] = [
     rewardSkinNameEn: 'Petals of Spring Jayce',
     rewardChromaNameEn: 'Petals of Spring Jayce (Sapphire)',
   },
+  {
+    sessionId: '202611',
+    eventUrl: 'https://act.xinyue.qq.com/act/joyclubgala202612/index.html',
+    articleSlug: 'joy-club-peak-gala-202611',
+    windowStart: '2026-12-01',
+    windowEnd: '2026-12-31',
+    rewardHeroId: '805',
+    rewardSkinNameEn: 'High Noon Locke',
+    rewardChromaNameEn: 'High Noon Locke (Catseye)',
+  },
 ];

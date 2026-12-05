@@ -683,6 +683,22 @@ export const blogArticles: readonly BlogArticle[] = [
     adEligible: true,
     category: 'news',
   },
+  {
+    slug: 'joy-club-peak-gala-202611',
+    href: '/blog/joy-club-peak-gala-202611/',
+    titleEn: 'Joy Club Peak Gala — Session 202611',
+    titleZh: '心悦巅峰盛典 — 第 202611 期',
+    summaryEn: 'The Joy Club Peak Gala session 202611 runs December 1–31, 2026 on the China Server. Spend 500,000 peak value to qualify and claim High Noon Locke (Catseye) — a Golden Prestige Chroma of the High Noon Locke skin, exclusive to Peak Gala for 3 months.',
+    summaryZh: '心悦巅峰盛典第 202611 期于 2026 年 12 月 1 日至 31 日开放统计。巅峰值满 50 万即可入席，结算后前往活动页选择大区领取本期专属臻彩「西部魔影 洛克 慷慨」，享 3 个月独享期。',
+    publishedAt: '2026-12-05',
+    readingMinutes: 4,
+    coverUrl: 'https://img.chromaart.lol/chromas/975e46b1-6aba-4f57-8ebf-5c1be8a03b40/site3.jpg',
+    coverAltEn: 'High Noon Locke (Catseye) prestige chroma splash art — Joy Club Peak Gala session 202611 reward',
+    coverAltZh: '西部魔影 洛克 慷慨臻彩原画 — 心悦巅峰盛典第 202611 期奖励',
+    sourceUrl: 'https://act.xinyue.qq.com/act/joyclubgala202612/index.html',
+    adEligible: true,
+    category: 'news',
+  },
 ] as const;
 
 /** Blog display order, derived from publication dates without mutating the metadata source. */

@@ -17,8 +17,8 @@ describe('blog article metadata', () => {
   });
 
   it('returns non-circular adjacent articles in newest-first order', () => {
-    expect(blogArticlesNewestFirst[0].slug).toBe('lucky-gate-summon-202621');
-    expect(blogArticlesNewestFirst[1].slug).toBe('worlds-2026-blg-champion-skin-vote');
+    expect(blogArticlesNewestFirst[0].slug).toBe('joy-club-peak-gala-202611');
+    expect(blogArticlesNewestFirst[1].slug).toBe('lucky-gate-summon-202621');
     expect(adjacentBlogArticles(blogArticlesNewestFirst[0].slug)).toEqual({
       newer: undefined,
       older: blogArticlesNewestFirst[1],
@@ -39,8 +39,8 @@ describe('blog article metadata', () => {
     expect(september.older?.slug).toBe('lucky-gate-ocean-song-202609');
   });
 
-  it('publishes forty bilingual articles with unique canonical routes', () => {
-    expect(blogArticles).toHaveLength(40);
+  it('publishes forty-one bilingual articles with unique canonical routes', () => {
+    expect(blogArticles).toHaveLength(41);
     expect(blogArticles[0]).toMatchObject({
       slug: 'lucky-gate-summon-202621',
       href: '/blog/lucky-gate-summon-202621/',

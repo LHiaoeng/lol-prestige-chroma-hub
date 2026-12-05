@@ -384,6 +384,9 @@ describe("static site build", () => {
       existsSync(join(dist, "blog", "joy-club-peak-gala-202609", "index.html")),
     ).toBe(true);
     expect(
+      existsSync(join(dist, "blog", "joy-club-peak-gala-202611", "index.html")),
+    ).toBe(true);
+    expect(
       existsSync(
         join(
           dist,
@@ -443,6 +446,11 @@ describe("static site build", () => {
     expect(
       existsSync(
         join(dist, "zh-cn", "blog", "joy-club-peak-gala-202609", "index.html"),
+      ),
+    ).toBe(true);
+    expect(
+      existsSync(
+        join(dist, "zh-cn", "blog", "joy-club-peak-gala-202611", "index.html"),
       ),
     ).toBe(true);
     expect(
@@ -1188,9 +1196,9 @@ describe("static site build", () => {
     expect(home).toContain(`Blog <span class="heading-count"`);
     expect(home).toContain(`>(${blogArticles.length} articles)</span>`);
     expect(home).toContain('href="/blog/"');
-    expect(home).toContain('href="/blog/joy-club-peak-gala-202610/"');
-    expect(home).toContain('href="/blog/patch-26-22-prestige-chromas/"');
-    expect(home).toContain('href="/blog/worlds-2026-blg-champion-memes/"');
+    expect(home).toContain('href="/blog/joy-club-peak-gala-202611/"');
+    expect(home).toContain('href="/blog/lucky-gate-summon-202621/"');
+    expect(home).toContain('href="/blog/worlds-2026-blg-champion-skin-vote/"');
     expect(home).not.toContain(
       'href="/blog/prestige-chroma-summon-2026-23/"',
     );
@@ -1227,13 +1235,13 @@ describe("static site build", () => {
     expect(chineseHome).toContain(`>（共 ${blogArticles.length} 篇）</span>`);
     expect(chineseHome).toContain('href="/zh-cn/blog/"');
     expect(chineseHome).toContain(
-      'href="/zh-cn/blog/joy-club-peak-gala-202610/"',
+      'href="/zh-cn/blog/joy-club-peak-gala-202611/"',
     );
     expect(chineseHome).toContain(
-      'href="/zh-cn/blog/patch-26-22-prestige-chromas/"',
+      'href="/zh-cn/blog/lucky-gate-summon-202621/"',
     );
     expect(chineseHome).toContain(
-      'href="/zh-cn/blog/worlds-2026-blg-champion-memes/"',
+      'href="/zh-cn/blog/worlds-2026-blg-champion-skin-vote/"',
     );
     expect(chineseHome).not.toContain(
       'href="/zh-cn/blog/prestige-chroma-summon-2026-23/"',
