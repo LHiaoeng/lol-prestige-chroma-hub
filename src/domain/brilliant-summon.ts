@@ -110,4 +110,19 @@ export const brilliantSummonSessions: readonly BrilliantSummonSession[] = [
     ],
     drawCosts: [1200, 1800, 2400, 3000, 3600, 4200, 4800, 6000, 12000, 18000],
   },
+  {
+    sessionId: '202624',
+    eventUrl: 'https://lol.qq.com/act/a202612085605tendraws39/index.html',
+    articleSlug: 'prestige-chroma-summon-2026-24',
+    windowStart: '2026-12-08',
+    windowEnd: '2026-12-31',
+    rewardHeroId: '267',
+    rewardSkinNameEn: 'Mythmaker Nami',
+    rewardChromaNameEn: 'Mythmaker Nami (Sapphire)',
+    rewards: [
+      { heroId: '267', skinNameEn: 'Mythmaker Nami', chromaNameEn: 'Mythmaker Nami (Sapphire)' },
+      { heroId: '238', skinNameEn: 'Immortal Journey Zed', chromaNameEn: 'Immortal Journey Zed (Pearl)' },
+    ],
+    drawCosts: [1200, 1800, 2400, 3000, 3600, 4200, 4800, 6000, 12000, 18000],
+  },
 ];

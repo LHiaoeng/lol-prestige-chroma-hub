@@ -55,6 +55,22 @@ export function formatBlogDate(date: string, language: 'en' | 'zh'): string {
 
 export const blogArticles: readonly BlogArticle[] = [
   {
+    slug: 'prestige-chroma-summon-2026-24',
+    href: '/blog/prestige-chroma-summon-2026-24/',
+    titleEn: 'Brilliant Prestige Chroma Summoning — Session 202624',
+    titleZh: '璀璨臻彩召唤 — 第 202624 期',
+    summaryEn: 'The Brilliant Prestige Chroma Summoning event runs December 8 – 31, 2026 on the Chinese server. Mythmaker Nami (Sapphire) and Immortal Journey Zed (Pearl) headline the self-select prize pools, the Prestige Immortal Journey Sona skin joins the grand-prize tier, and the first summon costs 12 RMB.',
+    summaryZh: '2026 年 12 月 8 日至 12 月 31 日，璀璨臻彩召唤第 202624 期上线：特等奖自选剪纸仙灵 娜美 喜气洋洋，一等奖自选玉剑传说 无劫 珠光，至臻 玉剑传说 琴仙子限时加入特等奖池，首次召唤 12 元。',
+    publishedAt: '2026-12-08',
+    readingMinutes: 4,
+    coverUrl: 'https://img.chromaart.lol/chromas/bf2e32a5-cfcc-4b42-9ee9-4699bc0eb3ff/site3.jpg',
+    coverAltEn: 'Mythmaker Nami (Sapphire) prestige chroma splash art — Brilliant Prestige Chroma Summoning Session 202624 grand prize',
+    coverAltZh: '剪纸仙灵 娜美 喜气洋洋臻彩原画 — 璀璨臻彩召唤第 202624 期特等奖',
+    sourceUrl: 'https://lol.qq.com/news/detail.shtml?docid=13805343424883064424',
+    adEligible: true,
+    category: 'news',
+  },
+  {
     slug: 'lucky-gate-summon-202621',
     href: '/blog/lucky-gate-summon-202621/',
     titleEn: 'Lucky Gate Summoning — Session 202621',
