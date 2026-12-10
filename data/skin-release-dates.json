@@ -10852,6 +10852,16 @@
       "chinaReleaseVersion": "25.10"
     },
     {
+      "championId": 83,
+      "skinId": 83059,
+      "skinName": "Santa Yorick",
+      "skinNameZh": "圣诞老公公 约里克",
+      "globalReleaseDate": "2026-12-09",
+      "chinaReleaseDate": "2026-12-10",
+      "globalReleaseVersion": "26.24",
+      "chinaReleaseVersion": "26.24"
+    },
+    {
       "championId": 84,
       "skinId": 84000,
       "skinName": "the Rogue Assassin Akali",
@@ -12010,6 +12020,16 @@
       "chinaReleaseDate": "2024-01-25",
       "globalReleaseVersion": "14.2",
       "chinaReleaseVersion": "14.2"
+    },
+    {
+      "championId": 92,
+      "skinId": 92073,
+      "skinName": "Victorious Riven",
+      "skinNameZh": "胜利女神 锐雯",
+      "globalReleaseDate": "2026-12-09",
+      "chinaReleaseDate": "2026-12-10",
+      "globalReleaseVersion": "26.24",
+      "chinaReleaseVersion": "26.24"
     },
     {
       "championId": 96,
@@ -13350,6 +13370,16 @@
       "chinaReleaseDate": "2025-07-31",
       "globalReleaseVersion": "25.15",
       "chinaReleaseVersion": "25.15"
+    },
+    {
+      "championId": 106,
+      "skinId": 106038,
+      "skinName": "Snow Day Volibear",
+      "skinNameZh": "丑毛衣大赛冠军 沃利贝尔",
+      "globalReleaseDate": "2026-12-09",
+      "chinaReleaseDate": "2026-12-10",
+      "globalReleaseVersion": "26.24",
+      "chinaReleaseVersion": "26.24"
     },
     {
       "championId": 107,
@@ -18890,6 +18920,16 @@
       "chinaReleaseDate": "2025-12-04",
       "globalReleaseVersion": "25.24",
       "chinaReleaseVersion": "25.24"
+    },
+    {
+      "championId": 267,
+      "skinId": 267069,
+      "skinName": "Winter Wonder Nami",
+      "skinNameZh": "虎鲸姬 娜美",
+      "globalReleaseDate": "2026-12-09",
+      "chinaReleaseDate": "2026-12-10",
+      "globalReleaseVersion": "26.24",
+      "chinaReleaseVersion": "26.24"
     },
     {
       "championId": 268,
