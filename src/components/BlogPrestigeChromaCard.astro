@@ -51,6 +51,8 @@ const fallback = chroma ? sourceImageUrl('medium', chroma.instanceId) : undefine
   .blog-chroma-grid .blog-chroma-card-img-wrap{position:relative;width:100%;padding:8px;overflow:hidden;background:var(--fill) url('/img/backgrounds/chroma-card-background.jpg') center/cover no-repeat}
   .blog-chroma-grid .blog-chroma-card.chroma-card .blog-chroma-card-img-wrap{padding:0}
   .blog-chroma-grid .blog-chroma-card-img-wrap img{display:block;width:100%;height:auto}
+  .blog-chroma-grid .blog-chroma-card-img-wrap[data-image-missing]{min-height:170px;background-image:none;background:linear-gradient(135deg,#1c1f30 0%,#0d0f1a 100%)}
+  .blog-chroma-grid .blog-chroma-card-img-wrap[data-image-missing] img{display:none}
   .blog-chroma-grid .blog-chroma-card-color{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:inline-flex;line-height:0;padding:3px;border:1px solid var(--line);border-radius:50%;background:var(--panel)}
   .blog-chroma-grid .blog-chroma-card-name{display:block;text-align:center;min-height:48px;padding:13px var(--space-2);font-size:var(--font-size-small);font-weight:600;line-height:var(--line-height-small);color:var(--text)}
   .blog-chroma-grid .blog-chroma-card-name:focus-visible{outline:2px solid var(--gold-text);outline-offset:-2px}

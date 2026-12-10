@@ -55,6 +55,22 @@ export function formatBlogDate(date: string, language: 'en' | 'zh'): string {
 
 export const blogArticles: readonly BlogArticle[] = [
   {
+    slug: 'patch-26-24-prestige-chromas',
+    href: '/blog/patch-26-24-prestige-chromas/',
+    titleEn: 'LoL Patch 26.24: 12 New Prestige Chromas',
+    titleZh: '《英雄联盟》26.24 版本：12 款新增臻彩原画',
+    summaryEn: 'Patch 26.24 adds 12 prestige chromas: five Spirit Blossom entries (two Obsidian Diamond tier for Ashe and Irelia, Varus and Nidalee in Pearl, Hwei in Rose Quartz), six Mythmaker entries (four Tanzanite for Nami, Sivir, Irelia and Jarvan IV, Zyra with both Tanzanite and Rose Quartz), plus Broken Covenant Aurora (Pearl) as a third Diamond tier entry.',
+    summaryZh: '26.24 版本新增 12 款臻彩：灵魂莲华系列五款（艾希、艾瑞莉娅 月升为钻石臻彩，韦鲁斯、奈德丽 朝花与彗 春晓分别持珍珠白与粉晶），剪纸仙灵系列六款（娜美、希维尔、艾瑞莉娅、嘉文四世、婕拉 年年有余为坦桑石，婕拉 前程似锦为粉晶），另有绝息圣堂 阿萝拉 白夜奏鸣曲珍珠白钻石臻彩。',
+    publishedAt: '2026-12-09',
+    readingMinutes: 5,
+    coverUrl: 'https://img.chromaart.lol/chromas/a27359a7-8381-4865-8ec1-0d6a2b6f9df1/site3.jpg',
+    coverAltEn: 'Spirit Blossom Ashe (Obsidian) prestige chroma splash art — LoL Patch 26.24',
+    coverAltZh: '灵魂莲华 艾希 月升臻彩原画 — 26.24 版本新增臻彩',
+    sourceUrl: 'https://lol.qq.com/gicp/news/410/37104441.html',
+    adEligible: true,
+    category: 'news',
+  },
+  {
     slug: 'prestige-chroma-summon-2026-24',
     href: '/blog/prestige-chroma-summon-2026-24/',
     titleEn: 'Brilliant Prestige Chroma Summoning — Session 202624',

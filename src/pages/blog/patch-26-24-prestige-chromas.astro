@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BlogAdjacentNavigation from '../../components/BlogAdjacentNavigation.astro';
+import BlogPrestigeChromaCard from '../../components/BlogPrestigeChromaCard.astro';
+import BlogChromaGrid from '../../components/BlogChromaGrid.astro';
+import { blogArticles, formatBlogDate } from '../../blog/articles';
+import { catalog } from '../../data/catalog';
+import { imageUrl, sourceImageUrl, type Chroma } from '../../domain/chroma';
+import { localizedPath, resolveLocale, type Locale } from '../../i18n/config';
+import { SITE } from '../../seo/site';
+
+interface Props { locale?: Locale }
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const isZh = locale === 'zh-cn';
+const article = blogArticles.find((entry) => entry.slug === 'patch-26-24-prestige-chromas');
+if (!article) throw new Error('Patch 26.24 prestige chroma article metadata is missing');
+const patchChromas: Chroma[] = catalog.filter((item) => item.gameVer === '26.24');
+if (patchChromas.length === 0) throw new Error('No prestige chromas found for Patch 26.24');
+const title = `${isZh ? article.titleZh : article.titleEn} | ${SITE.name}`;
+const description = isZh ? article.summaryZh : article.summaryEn;
+const canonical = new URL(localizedPath(locale, article.href), SITE.origin).toString();
+const homeUrl = new URL(localizedPath(locale, '/'), SITE.origin).toString();
+const blogUrl = new URL(localizedPath(locale, '/blog/'), SITE.origin).toString();
+
+// Colour counts
+const obsidianCount = patchChromas.filter((c) => c.colors.includes('#27211C')).length;
+const pearlCount = patchChromas.filter((c) => c.colors.includes('#ECF9F8')).length;
+const roseQuartzCount = patchChromas.filter((c) => c.colors.includes('#E58BA5')).length;
+const tanzaniteCount = patchChromas.filter((c) => c.colors.includes('#54209B')).length;
+
+// Category counts
+const diamondCount = patchChromas.filter((c) => c.categoryName === '钻石臻彩').length;
+const standardCount = patchChromas.filter((c) => c.categoryName === '臻彩').length;
+
+// Skinline counts
+const spiritBlossomCount = patchChromas.filter((c) => c.skinSets.some((s) => s.id === 171)).length;
+const mythmakerCount = patchChromas.filter((c) => c.skinSets.some((s) => s.id === 188)).length;
+const brokenCovenantCount = patchChromas.filter((c) => c.skinSets.some((s) => s.id === 190)).length;
+
+const faqEntries = isZh ? [
+  { question: '26.24 版本有哪些新增臻彩？', answer: `共 ${patchChromas.length} 款：钻石臻彩三款——灵魂莲华 艾希 月升、灵魂莲华 艾瑞莉娅 月升、绝息圣堂 阿萝拉 白夜奏鸣曲；臻彩九款——灵魂莲华 韦鲁斯 朝花、灵魂莲华 奈德丽 朝花、灵魂莲华 彗 春晓、剪纸仙灵 娜美 年年有余、剪纸仙灵 希维尔 年年有余、剪纸仙灵 艾瑞莉娅 年年有余、剪纸仙灵 嘉文四世 年年有余、剪纸仙灵 婕拉 年年有余、剪纸仙灵 婕拉 前程似锦。剪纸仙灵占了六款。` },
+  { question: '怎么获得这些臻彩？', answer: `获取方式和开放时间目前还没公布，等后续活动或商城公告。注意臻彩依附于所属皮肤，用之前得先拥有那款皮肤——不知道臻彩是什么？<a href="${localizedPath(locale, '/blog/what-are-prestige-chromas/')}">这篇讲得很清楚</a>。` },
+] : [
+  { question: 'Which prestige chromas are in LoL Patch 26.24?', answer: `${patchChromas.length} total. Three Diamond Prestige Chroma tier &mdash; Spirit Blossom Ashe (Obsidian), Spirit Blossom Irelia (Obsidian), Broken Covenant Aurora (Pearl). Nine standard tier &mdash; Spirit Blossom Varus (Pearl), Spirit Blossom Nidalee (Pearl), Spirit Blossom Hwei (Rose Quartz), Mythmaker Nami (Tanzanite), Mythmaker Sivir (Tanzanite), Mythmaker Irelia (Tanzanite), Mythmaker Jarvan IV (Tanzanite), Mythmaker Zyra (Tanzanite), Mythmaker Zyra (Rose Quartz). Mythmaker alone accounts for half.` },
+  { question: 'How do I get them?', answer: `Acquisition methods and dates haven't been announced yet &mdash; watch for future events or shop updates. One thing to know before chasing any of them: every prestige chroma is attached to an existing skin, so you need to own that base skin first. Not sure what a prestige chroma even is? <a href="${localizedPath(locale, '/blog/what-are-prestige-chromas/')}">We wrote a quick guide</a>.` },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: isZh ? article.titleZh : article.titleEn,
+    description, image: imageUrl(patchChromas[0].images.large), datePublished: article.publishedAt,
+    dateModified: article.publishedAt, url: canonical, mainEntityOfPage: canonical, inLanguage: isZh ? 'zh-CN' : 'en',
+    articleSection: isZh ? '英雄联盟臻彩' : 'League of Legends Prestige Chroma',
+    keywords: isZh ? '英雄联盟26.24, 臻彩, 臻彩原画, 灵魂莲华艾希, 灵魂莲华艾瑞莉娅, 绝息圣堂阿萝拉, 剪纸仙灵, 黑曜石, 珍珠白, 坦桑石, 粉晶' : 'LoL Patch 26.24, prestige chromas, chroma splash art, Spirit Blossom Ashe, Spirit Blossom Irelia, Broken Covenant Aurora, Mythmaker, Obsidian, Pearl, Tanzanite, Rose Quartz',
+    about: { '@type': 'VideoGame', name: 'League of Legends' },
+    isPartOf: { '@type': 'Blog', name: isZh ? 'LoL Chroma Art 博客' : 'LoL Chroma Art Blog', url: blogUrl },
+    author: { '@type': 'Organization', name: 'LoL Chroma Art Editorial Team', url: homeUrl },
+    publisher: { '@type': 'Organization', name: SITE.name, url: homeUrl },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isZh ? '首页' : 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: isZh ? '博客' : 'Blog', item: blogUrl },
+      { '@type': 'ListItem', position: 3, name: isZh ? article.titleZh : article.titleEn, item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: isZh ? '26.24 版本臻彩原画列表' : 'LoL Patch 26.24 Prestige Chroma List',
+    numberOfItems: patchChromas.length,
+    itemListElement: patchChromas.map((chroma, index) => ({
+      '@type': 'ListItem', position: index + 1,
+      item: {
+        '@type': 'CreativeWork', name: isZh ? chroma.nameZh : chroma.nameEn,
+        url: new URL(localizedPath(locale, `/chromas/${chroma.slug}/`), SITE.origin).toString(),
+        image: imageUrl(chroma.images.large),
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question', name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
+---
+<BaseLayout {title} {description} {canonical} image={article.coverUrl} ogType="article" publishedTime={article.publishedAt} modifiedTime={article.publishedAt} {jsonLd} {locale} adPlacement="editorial-article">
+  <Breadcrumb article {locale} items={[
+    { title: isZh ? '首页' : 'Home', href: localizedPath(locale, '/') },
+    { title: isZh ? '博客' : 'Blog', href: localizedPath(locale, '/blog/') },
+    { title: isZh ? '26.24 版本臻彩' : 'Patch 26.24 Prestige Chromas' },
+  ]} />
+
+  <article class="blog-article">
+    <header class="article-header">
+      <p class="kicker">{isZh ? '26.24 版本 · 臻彩原画' : 'PATCH 26.24 · PRESTIGE CHROMA ART'}</p>
+      <h1>{isZh ? article.titleZh : article.titleEn}</h1>
+      <p class="article-deck">{isZh ? `26.24 版本更新后进入臻彩体系的 ${patchChromas.length} 款条目，${diamondCount} 款钻石臻彩、${standardCount} 款臻彩。剪纸仙灵一次上了六款。` : `Patch 26.24 brings ${patchChromas.length} entries into the prestige system &mdash; ${diamondCount} Diamond tier, ${standardCount} standard tier. The Mythmaker skinline drops six at once.`}</p>
+      <p class="article-meta"><span>{isZh ? 'LoL Chroma Art 编辑团队' : 'LoL Chroma Art Editorial Team'}</span><span>·</span><time datetime={article.publishedAt}>{formatBlogDate(article.publishedAt, isZh ? 'zh' : 'en')}</time><span>·</span><span>{isZh ? `阅读约 ${article.readingMinutes} 分钟` : `${article.readingMinutes} min read`}</span></p>
+    </header>
+
+    <figure class="article-hero">
+      <a href={localizedPath(locale, `/chromas/${patchChromas[0].slug}/`)} aria-label={isZh ? `查看 ${patchChromas[0].nameZh} 详情` : `View ${patchChromas[0].nameEn} details`}>
+        <picture>
+          <source media="(max-width: 767px)" srcset={imageUrl(patchChromas[0].images.medium)} data-fallback={sourceImageUrl('medium', patchChromas[0].instanceId)} />
+          <img src={imageUrl(patchChromas[0].images.large)} data-fallback={sourceImageUrl('large', patchChromas[0].instanceId)} data-placeholder="/placeholder.svg" alt={isZh ? `${patchChromas[0].nameZh}臻彩原画` : `${patchChromas[0].nameEn} prestige chroma splash art`} width="1920" height="1080" loading="eager" decoding="async" />
+        </picture>
+      </a>
+      <figcaption>{isZh ? patchChromas[0].nameZh : patchChromas[0].nameEn}</figcaption>
+    </figure>
+
+    <section>
+      <h2>{isZh ? '26.24 版本概览' : 'Patch 26.24 overview'}</h2>
+      {isZh ? <><p>配色分布：坦桑石紫（#54209B）和珍珠白（#ECF9F8）各四款，黑曜石（#27211C）和粉晶（#E58BA5）各两款。皮肤系列上，剪纸仙灵 {mythmakerCount} 款最多，灵魂莲华 {spiritBlossomCount} 款，绝息圣堂 {brokenCovenantCount} 款。</p></> : <><p>Colour breakdown: Tanzanite and Pearl four each, Obsidian and Rose Quartz two each. Mythmaker leads with {mythmakerCount}, Spirit Blossom {spiritBlossomCount}, Broken Covenant {brokenCovenantCount}.</p></>}
+    </section>
+
+    <section>
+      <h2>{isZh ? '灵魂莲华：两款黑曜石钻石臻彩' : 'Spirit Blossom: two Obsidian Diamond tier'}</h2>
+      {isZh ? <><p>灵魂莲华拿了 {spiritBlossomCount} 款，其中<strong>艾希 月升</strong>和<strong>艾瑞莉娅 月升</strong>是钻石臻彩，黑曜石配色（#27211C）&mdash; 本批仅有的两款黑曜石。</p><p>剩下三款：<strong>韦鲁斯 朝花</strong>和<strong>奈德丽 朝花</strong>是珍珠白，<strong>彗 春晓</strong>是粉晶。</p></> : <><p>Spirit Blossom accounts for {spiritBlossomCount} entries. <strong>Ashe (Obsidian)</strong> and <strong>Irelia (Obsidian)</strong> are Diamond tier and share the Obsidian colourway &mdash; the only two Obsidian entries in this patch.</p><p>The rest: <strong>Varus (Pearl)</strong>, <strong>Nidalee (Pearl)</strong>, and <strong>Hwei (Rose Quartz)</strong>.</p></>}
+    </section>
+
+    <section>
+      <h2>{isZh ? '剪纸仙灵：六款，五坦桑石一粉晶' : 'Mythmaker: six entries, five Tanzanite one Rose Quartz'}</h2>
+      {isZh ? <><p>剪纸仙灵是本批阵容最整齐的系列，一次推 {mythmakerCount} 款。五款坦桑石紫（#54209B）：<strong>娜美 年年有余</strong>、<strong>希维尔 年年有余</strong>、<strong>艾瑞莉娅 年年有余</strong>、<strong>嘉文四世 年年有余</strong>、<strong>婕拉 年年有余</strong>。</p><p>婕拉还多一款<strong>前程似锦</strong>，粉晶配色（#E58BA5）&mdash; 本批唯一同英雄同皮肤出两款臻彩的情况。</p></> : <><p>Mythmaker is the tightest cluster with {mythmakerCount} entries. Five in Tanzanite (#54209B): <strong>Nami</strong>, <strong>Sivir</strong>, <strong>Irelia</strong>, <strong>Jarvan IV</strong>, and <strong>Zyra (Tanzanite)</strong> &mdash; all share the 年年有余 / "Abundant Year" Chinese subtitle.</p><p>Zyra also gets a second entry, <strong>Zyra (Rose Quartz)</strong> &mdash; the only hero with two prestige chromas from the same skinline in this patch.</p></>}
+    </section>
+
+    <section>
+      <h2>{isZh ? '绝息圣堂：阿萝拉补齐第三款钻石臻彩' : 'Broken Covenant: Aurora gets the third Diamond slot'}</h2>
+      {isZh ? <><p><strong>绝息圣堂 阿萝拉 白夜奏鸣曲</strong>（珍珠白 #ECF9F8）是本批第三款钻石臻彩，也是绝息圣堂系列第一次进臻彩体系。阿萝拉 26.7 版本上线，这次是她第一款臻彩。</p></> : <><p><strong>Broken Covenant Aurora (Pearl)</strong> is the third Diamond Prestige Chroma of the patch, and the first time Broken Covenant enters the prestige system. Aurora launched in Patch 26.7; this is her first prestige chroma.</p></>}
+    </section>
+
+    <section>
+      <h2>{isZh ? '26.24 臻彩原画一览' : 'Patch 26.24 prestige chroma gallery'}</h2>
+      <p>{isZh ? '卡片顺序与站内目录一致。下方圆点是主配色，点原画进详情页。' : 'Cards follow the catalog order. The dot on each shows the recorded colour; click artwork for the detail page.'}</p>
+      <BlogChromaGrid>
+        {patchChromas.map((chroma) => <BlogPrestigeChromaCard chroma={chroma} {locale} />)}
+      </BlogChromaGrid>
+    </section>
+
+    <section class="faq">
+      <h2>{isZh ? '常见问题' : 'FAQ'}</h2>
+      {faqEntries.map((entry) => <details><summary>{entry.question}</summary><p set:html={entry.answer}></p></details>)}
+    </section>
+  </article>
+
+  <BlogAdjacentNavigation currentSlug={article.slug} {locale} />
+
+</BaseLayout>
