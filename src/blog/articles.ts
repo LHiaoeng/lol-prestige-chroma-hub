@@ -55,6 +55,22 @@ export function formatBlogDate(date: string, language: 'en' | 'zh'): string {
 
 export const blogArticles: readonly BlogArticle[] = [
   {
+    slug: 'prestige-chroma-summon-2026-25',
+    href: '/blog/prestige-chroma-summon-2026-25/',
+    titleEn: 'Brilliant Prestige Chroma Summoning — Session 202625',
+    titleZh: '璀璨臻彩召唤 — 第 202625 期',
+    summaryEn: 'The Brilliant Prestige Chroma Summoning event runs December 11 – 31, 2026 on the Chinese server. Spirit Blossom Ashe (Turquoise) and Winterblessed Zoe (Aquamarine) headline the self-select prize pools, Prestige Star Guardian Syndra joins the grand-prize tier, and the first summon costs 12 RMB.',
+    summaryZh: '2026 年 12 月 11 日至 12 月 31 日，璀璨臻彩召唤第 202625 期上线：特等奖自选灵魂莲华 艾希 风起，一等奖自选北极星守望者 佐伊 聪颖光弧，至臻 星之守护者 辛德拉限时加入特等奖池，首次召唤 12 元。',
+    publishedAt: '2026-12-11',
+    readingMinutes: 4,
+    coverUrl: 'https://img.chromaart.lol/chromas/5c3286fc-35ac-4ab4-bbe3-652e7c340161/site3.jpg',
+    coverAltEn: 'Spirit Blossom Ashe (Turquoise) prestige chroma splash art — Brilliant Prestige Chroma Summoning Session 202625 grand prize',
+    coverAltZh: '灵魂莲华 艾希 风起臻彩原画 — 璀璨臻彩召唤第 202625 期特等奖',
+    sourceUrl: 'https://lol.qq.com/news/detail.shtml?docid=704141745438100359',
+    adEligible: true,
+    category: 'news',
+  },
+  {
     slug: 'patch-26-24-prestige-chromas',
     href: '/blog/patch-26-24-prestige-chromas/',
     titleEn: 'LoL Patch 26.24: 12 New Prestige Chromas',

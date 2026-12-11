@@ -125,4 +125,19 @@ export const brilliantSummonSessions: readonly BrilliantSummonSession[] = [
     ],
     drawCosts: [1200, 1800, 2400, 3000, 3600, 4200, 4800, 6000, 12000, 18000],
   },
+  {
+    sessionId: '202625',
+    eventUrl: 'https://lol.qq.com/act/a202612111990tendraws40/index.html',
+    articleSlug: 'prestige-chroma-summon-2026-25',
+    windowStart: '2026-12-11',
+    windowEnd: '2026-12-31',
+    rewardHeroId: '22',
+    rewardSkinNameEn: 'Spirit Blossom Ashe',
+    rewardChromaNameEn: 'Spirit Blossom Ashe (Turquoise)',
+    rewards: [
+      { heroId: '22', skinNameEn: 'Spirit Blossom Ashe', chromaNameEn: 'Spirit Blossom Ashe (Turquoise)' },
+      { heroId: '142', skinNameEn: 'Winterblessed Zoe', chromaNameEn: 'Winterblessed Zoe (Aquamarine)' },
+    ],
+    drawCosts: [1200, 1800, 2400, 3000, 3600, 4200, 4800, 6000, 12000, 18000],
+  },
 ];

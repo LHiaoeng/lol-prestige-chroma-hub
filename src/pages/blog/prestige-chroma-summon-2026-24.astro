@@ -49,7 +49,7 @@ function filterChromas(heroId: string, skinNameEn: string): Chroma[] {
 // Past sessions for the "Past sessions" section — exclude current, sort desc by sessionId
 const currentSessionId = '202624';
 const pastSessions = brilliantSummonSessions
-  .filter((s) => s.sessionId !== currentSessionId)
+  .filter((s) => s.sessionId !== currentSessionId && s.windowStart <= currentSummonSession.windowStart)
   .sort((a, b) => b.sessionId.localeCompare(a.sessionId))
   .map((s) => {
     const chroma = catalog.find(
