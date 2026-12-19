@@ -83,6 +83,30 @@
 /zh-cn/tft/*
   Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
 
+/emotes/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/emotes/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/summoner-icons/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/summoner-icons/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/ward-skins/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/ward-skins/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/nexus-finishers/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/nexus-finishers/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
 /sitemap.xml
   Cache-Control: public, max-age=3600, s-maxage=86400
 
