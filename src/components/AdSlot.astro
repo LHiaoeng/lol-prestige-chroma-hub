@@ -1,22 +1,24 @@
 ---
-import { AD_SCRIPT_URLS, ADSTERRA_KEY, ADSENSE_CLIENT_ID, type AdPlacement, type AdProvider } from '../domain/ad-policy';
+import { AD_SCRIPT_URLS, ADSTERRA_KEY, ADSENSE_CLIENT_ID, adsenseScriptUrl, type AdPlacement, type AdProvider } from '../domain/ad-policy';
 
 interface Props {
   placement: AdPlacement;
   provider: Exclude<AdProvider, 'none'>;
+  adsenseClientId?: string;
   adsenseSlot?: string;
   locale: 'en' | 'zh-cn';
 }
 
-const { placement, provider, adsenseSlot, locale } = Astro.props;
+const { placement, provider, adsenseClientId = ADSENSE_CLIENT_ID, adsenseSlot, locale } = Astro.props;
 const isZh = locale === 'zh-cn';
 const adsterraOptions = JSON.stringify({ key: ADSTERRA_KEY, format: 'iframe', height: 250, width: 300, params: {} });
+const resolvedAdSenseUrl = adsenseScriptUrl(adsenseClientId);
 ---
 <aside
   class="ad-boundary"
   data-ad-boundary={placement}
   data-ad-provider={provider}
-  data-ad-script={provider === 'adsterra' ? AD_SCRIPT_URLS.adsterra : AD_SCRIPT_URLS.adsense}
+  data-ad-script={provider === 'adsterra' ? AD_SCRIPT_URLS.adsterra : resolvedAdSenseUrl}
   data-ad-init={provider === 'adsterra' ? 'inline-script' : 'adsbygoogle'}
   aria-label={isZh ? '广告' : 'Advertisement'}
 >
@@ -26,7 +28,7 @@ const adsterraOptions = JSON.stringify({ key: ADSTERRA_KEY, format: 'iframe', he
     <script is:inline src={AD_SCRIPT_URLS.adsterra}></script>
   </>}
   {provider === 'adsense' && <template data-adsense-template>
-    <ins class="adsbygoogle" data-adsense-unit data-ad-client={ADSENSE_CLIENT_ID} data-ad-slot={adsenseSlot} style="display:inline-block;width:300px;height:250px"></ins>
+    <ins class="adsbygoogle" data-adsense-unit data-ad-client={adsenseClientId} data-ad-slot={adsenseSlot} style="display:inline-block;width:300px;height:250px"></ins>
   </template>}
 </aside>
 

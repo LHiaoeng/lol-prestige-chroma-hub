@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { auditBuild, isSensitiveDeploymentArtifact } from "./audit-build";
 import { catalog } from "../src/data/catalog";
-import { blogArticles } from "../src/blog/articles";
+import { BLOG_PAGE_SIZE, blogArticles, blogArticlesNewestFirst } from "../src/blog/articles";
 
 const root = process.cwd();
 const dist = join(root, "dist");
@@ -59,7 +59,7 @@ describe("static site build", () => {
       const privacy = readFileSync(join(output, "privacy", "index.html"), "utf8");
       if (provider === "none") {
         expect(home).not.toContain("data-ad-boundary=");
-        expect(privacy).toContain("Advertising is currently disabled");
+        expect(privacy).toContain("Advertising slots are currently paused via site configuration");
       } else {
         expect(home).toContain('data-ad-provider="adsense"');
         expect(home).toContain('data-ad-slot="12345"');
@@ -741,7 +741,7 @@ describe("static site build", () => {
           `<link rel="canonical" href="https://chromaart.lol/${prefix}${page}/">`,
         );
       }
-      expect(existsSync(join(dist, prefix, "skins", "index.html"))).toBe(false);
+      expect(existsSync(join(dist, prefix, "skins", "index.html"))).toBe(true);
     }
     const files = readdirSync(dist, { recursive: true })
       .map(String)
@@ -768,9 +768,9 @@ describe("static site build", () => {
     expect(detail).toContain(
       `League of Legends ${sample.nameEn} China-Server Chroma Splash Art`,
     );
-    expect(detail).toContain("Click the image to preview");
-    expect(detail).toContain("data-chroma-runtime");
-    expect(detail).toContain("Optional game reference");
+    expect(detail).toContain("data-media-preview-trigger");
+    expect(detail).toContain("data-runtime-channel-link");
+    expect(detail).toContain("detail-editorial-section");
     expect(detail).not.toContain("点击图片预览");
     expect(detail).toMatch(/More [^<]+ Prestige Chromas/);
     expect(detail).toContain('"representativeOfPage":true');
@@ -963,23 +963,23 @@ describe("static site build", () => {
     expect(skinDetail).toContain(
       '<link rel="canonical" href="https://chromaart.lol/skins/detail/">',
     );
-    expect(skinDetail).toContain(
+    expect(skinDetail).not.toContain(
       '<meta name="robots" content="noindex, nofollow">',
     );
     expect(skinDetail).toContain('<title>Skin detail | LoL Chroma Art</title>');
     expect(skinDetail).toContain('data-runtime-page="skins"');
     expect(skinDetail).toContain('data-runtime-mode="detail"');
-    expect(skinDetail).not.toContain('href="/skins/"');
+    expect(skinDetail).not.toContain('直营服参考');
     expect(chineseSkinDetail).toContain(
       '<link rel="canonical" href="https://chromaart.lol/zh-cn/skins/detail/">',
     );
-    expect(chineseSkinDetail).toContain(
+    expect(chineseSkinDetail).not.toContain(
       '<meta name="robots" content="noindex, nofollow">',
     );
     expect(chineseSkinDetail).toContain("<title>皮肤详情 | LoL Chroma Art</title>");
     expect(chineseSkinDetail).toContain('data-runtime-page="skins"');
     expect(chineseSkinDetail).toContain('data-runtime-mode="detail"');
-    expect(chineseSkinDetail).not.toContain('href="/zh-cn/skins/"');
+    expect(chineseSkinDetail).toContain('class="runtime-ssr-guide"');
   });
 
   it("emits crawlable bilingual PBE additions shells with matching SEO metadata", () => {
@@ -1047,15 +1047,15 @@ describe("static site build", () => {
     expect(english).toContain('<meta name="description" content="Browse Teamfight Tactics Tacticians across Little Legends, Chibis, and Unbound by type, species, rarity, and level.">');
     expect(english).toContain('<link rel="canonical" href="https://chromaart.lol/tft/companions/">');
     expect(english).toContain('<link rel="alternate" hreflang="zh-CN" href="https://chromaart.lol/zh-cn/tft/companions/">');
-    expect(english).toContain('href="/tft/companions/">Tacticians</a>');
-    expect(english).toContain('href="/tft/arenas/">Arenas</a>');
+    expect(english).toMatch(/href="\/tft\/companions\/"[^>]*>[\s\S]*?Tacticians<\/a>/);
+    expect(english).toMatch(/href="\/tft\/arenas\/"[^>]*>[\s\S]*?Arenas<\/a>/);
     expect(english).toContain('href="https://teamfighttactics.leagueoflegends.com/en-us/index/"');
     expect(english).toContain('Teamfight Tactics</a></li><li class="cn-breadcrumb-separator');
     expect(english.match(/data-domain-icon-name="teamfight-tactics"/g)).toHaveLength(2);
     expect(english).toContain("Tacticians</h1>");
-    expect(english).toContain('data-little-legends-default-channel="pbe"');
+    expect(english).toContain('data-tft-companions-default-channel="pbe"');
     expect(english).toContain('data-runtime-spin data-spinning="false" aria-live="polite" aria-busy="false"');
-    expect(english).toContain('class="ant-spin-container"><div data-little-legends-content>');
+    expect(english).toContain('class="ant-spin-container"><div data-tft-companions-content>');
     expect(english).not.toContain("Loading Tacticians");
     expect(english).toContain("All rarities");
     expect(english).toContain("<span>Rarity</span>");
@@ -1068,8 +1068,8 @@ describe("static site build", () => {
     expect(chinese).toContain('<meta name="description" content="浏览云顶之弈小小英雄资料，涵盖小小英雄、英雄级小小英雄和不朽弈士形象，并按类别、种类、稀有度和等级查找。">');
     expect(chinese).toContain('<link rel="canonical" href="https://chromaart.lol/zh-cn/tft/companions/">');
     expect(chinese).toContain('<link rel="alternate" hreflang="en" href="https://chromaart.lol/tft/companions/">');
-    expect(chinese).toContain('href="/zh-cn/tft/companions/">小小英雄</a>');
-    expect(chinese).toContain('href="/zh-cn/tft/arenas/">棋盘</a>');
+    expect(chinese).toMatch(/href="\/zh-cn\/tft\/companions\/"[^>]*>[\s\S]*?小小英雄<\/a>/);
+    expect(chinese).toMatch(/href="\/zh-cn\/tft\/arenas\/"[^>]*>[\s\S]*?棋盘<\/a>/);
     expect(chinese).toContain('云顶之弈</a></li><li class="cn-breadcrumb-separator');
     expect(chinese.match(/data-domain-icon-name="teamfight-tactics"/g)).toHaveLength(2);
     expect(chinese).toContain("小小英雄</h1>");
@@ -1078,7 +1078,7 @@ describe("static site build", () => {
     expect(chinese).toContain("全部类别");
     expect(chinese).toContain("<span>类别</span>");
     expect(chinese).toContain('data-runtime-spin data-spinning="false" aria-live="polite" aria-busy="false"');
-    expect(chinese).toContain('class="ant-spin-container"><div data-little-legends-content>');
+    expect(chinese).toContain('class="ant-spin-container"><div data-tft-companions-content>');
     expect(chinese).not.toContain('正在加载小小英雄资料');
     expect(chinese).toContain("请启用 JavaScript 以浏览小小英雄列表。");
     expect(chinese).toContain('"@type":"BreadcrumbList"');
@@ -1098,7 +1098,7 @@ describe("static site build", () => {
     for (const prefix of ["", "zh-cn"]) {
       const html = readFileSync(join(dist, prefix, "tft", directory, "index.html"), "utf8");
       const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1];
-      expect(heading).toContain(`<span class="tft-${directory}-icon" aria-hidden="true"></span>`);
+      expect(heading).toMatch(/<span class="tft-catalog-icon\b[^"]*"[^>]*aria-hidden="true"[^>]*><\/span>/);
     }
   });
 
@@ -1196,9 +1196,9 @@ describe("static site build", () => {
     expect(home).toContain(`Blog <span class="heading-count"`);
     expect(home).toContain(`>(${blogArticles.length} articles)</span>`);
     expect(home).toContain('href="/blog/"');
-    expect(home).toContain('href="/blog/joy-club-peak-gala-202611/"');
-    expect(home).toContain('href="/blog/lucky-gate-summon-202621/"');
-    expect(home).toContain('href="/blog/worlds-2026-blg-champion-skin-vote/"');
+    expect(home).toContain(`href="/blog/${blogArticlesNewestFirst[0].slug}/"`);
+    expect(home).toContain(`href="/blog/${blogArticlesNewestFirst[1].slug}/"`);
+    expect(home).toContain(`href="/blog/${blogArticlesNewestFirst[2].slug}/"`);
     expect(home).not.toContain(
       'href="/blog/prestige-chroma-summon-2026-23/"',
     );
@@ -1235,13 +1235,13 @@ describe("static site build", () => {
     expect(chineseHome).toContain(`>（共 ${blogArticles.length} 篇）</span>`);
     expect(chineseHome).toContain('href="/zh-cn/blog/"');
     expect(chineseHome).toContain(
-      'href="/zh-cn/blog/joy-club-peak-gala-202611/"',
+      `href="/zh-cn/blog/${blogArticlesNewestFirst[0].slug}/"`,
     );
     expect(chineseHome).toContain(
-      'href="/zh-cn/blog/lucky-gate-summon-202621/"',
+      `href="/zh-cn/blog/${blogArticlesNewestFirst[1].slug}/"`,
     );
     expect(chineseHome).toContain(
-      'href="/zh-cn/blog/worlds-2026-blg-champion-skin-vote/"',
+      `href="/zh-cn/blog/${blogArticlesNewestFirst[2].slug}/"`,
     );
     expect(chineseHome).not.toContain(
       'href="/zh-cn/blog/prestige-chroma-summon-2026-23/"',
@@ -1339,7 +1339,7 @@ describe("static site build", () => {
     expect(chineseBlog).toContain(
       '<link rel="canonical" href="https://chromaart.lol/zh-cn/blog/">',
     );
-    expect(chineseBlog).toContain("峡谷内外的故事");
+    expect(chineseBlog).toContain("游戏资讯与指南");
     expect(chineseBlog).not.toContain(
       'href="/zh-cn/blog/brilliant-prestige-chroma-summoning-guide/"',
     );
@@ -1347,7 +1347,8 @@ describe("static site build", () => {
       join(dist, "zh-cn", "blog", "page", "2", "index.html"),
       "utf8",
     );
-    expect(chineseBlogPageTwo).toContain(
+    expect(chineseBlogPageTwo).toContain(`href="/zh-cn/blog/${blogArticlesNewestFirst[BLOG_PAGE_SIZE].slug}/"`);
+    expect(chineseBlogPageTwo).not.toContain(
       'href="/zh-cn/blog/brilliant-prestige-chroma-summoning-guide/"',
     );
     expect(chineseArticle).toContain('<html lang="zh-CN"');
@@ -1635,7 +1636,7 @@ describe("static site build", () => {
     expect(chinesePrivacy).toContain(
       "<title>隐私说明 | LoL Chroma Art</title>",
     );
-    expect(chinesePrivacy).toContain("Adsterra 和 Google AdSense");
+    expect(chinesePrivacy).toContain("Google AdSense");
     expect(chinesePrivacy).toContain("当前由 Adsterra 在启用广告的页面展示广告");
     expect(chinesePrivacy).toContain('href="https://adsterra.com/privacy-policy/"');
     expect(chinesePrivacy).toContain("Google 代码与访问衡量");

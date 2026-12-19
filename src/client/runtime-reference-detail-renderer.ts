@@ -16,6 +16,7 @@ import {
   sortSkinlineReferenceItems,
 } from "../domain/skin-reference-projection";
 import { relatedRuntimeItems } from "../domain/runtime-relations";
+import { loadPrestigeChromaLinks, loadSkinReleases } from "./skin-detail-data";
 import {
   buguoguoModelUrl,
   buguoguoVoiceUrl,
@@ -212,6 +213,39 @@ export function createRuntimeDetailRenderer(
   const skinReleaseReference = skinReleaseDate?.querySelector<HTMLElement>("[data-runtime-release-reference]");
   const skinReleaseVersion = document.querySelector<HTMLElement>("[data-runtime-skin-release-version]");
   const skinReleaseVersionValue = skinReleaseVersion?.querySelector<HTMLElement>("[data-runtime-release-version-value]");
+  let activeSkinReleaseId: number | undefined;
+  let rerenderActiveChromaGrid: (() => void) | undefined;
+  const syncSkinReleaseSummary = (skinId: number): void => {
+    activeSkinReleaseId = skinId;
+    const [releaseDate, releaseVersion, isReferenceDate] = skinReleases[skinId] ?? [];
+    if (skinReleaseDate) skinReleaseDate.hidden = !releaseDate;
+    if (skinReleaseTime) {
+      skinReleaseTime.textContent = releaseDate ?? "";
+      if (releaseDate) skinReleaseTime.setAttribute("datetime", releaseDate);
+      else skinReleaseTime.removeAttribute("datetime");
+    }
+    if (skinReleaseReference) skinReleaseReference.hidden = !isReferenceDate;
+    if (skinReleaseVersion) skinReleaseVersion.hidden = !releaseVersion;
+    if (skinReleaseVersionValue) skinReleaseVersionValue.textContent = releaseVersion ?? "";
+  };
+  const isSkinDetailPage = Boolean(skinReleaseDate)
+    || document.querySelector<HTMLElement>("[data-runtime-page]")?.dataset.runtimePage === "skins";
+  if (isSkinDetailPage && !chromaLinksData) {
+    void loadPrestigeChromaLinks(options.locale === "zh_cn" ? "zh-cn" : "en").then((loaded) => {
+      Object.assign(chromaLinks, loaded);
+      rerenderActiveChromaGrid?.();
+    });
+  }
+  if (isSkinDetailPage && !skinReleasesData) {
+    void loadSkinReleases(options.locale).then((loaded) => {
+      Object.assign(skinReleases, loaded);
+      if (activeSkinReleaseId !== undefined) syncSkinReleaseSummary(activeSkinReleaseId);
+    });
+  }
+
+
+
+
   const skinChromaSummary = document.querySelector<HTMLElement>("[data-runtime-skin-chroma-summary]");
   const skinChromaCount = document.querySelector<HTMLElement>("[data-runtime-skin-chroma-count]");
   const skinActionsSummary = document.querySelector<HTMLElement>("[data-runtime-skin-actions-summary]");
@@ -546,6 +580,7 @@ export function createRuntimeDetailRenderer(
     render(item, state) {
       chromaPopoverCleanups.forEach((cleanup) => cleanup());
       chromaPopoverCleanups = [];
+      rerenderActiveChromaGrid = undefined;
       const skinReleaseOrder = item.kind === "skin"
         ? item.championSkinReleaseOrder
         : undefined;
@@ -806,16 +841,16 @@ export function createRuntimeDetailRenderer(
         section.appendChild(grid);
         article.appendChild(section);
       } else if (item.kind === "skin") {
-        const [releaseDate, releaseVersion, isReferenceDate] = skinReleases[item.id] ?? [];
-        if (skinReleaseDate) skinReleaseDate.hidden = !releaseDate;
-        if (skinReleaseTime) {
-          skinReleaseTime.textContent = releaseDate ?? "";
-          if (releaseDate) skinReleaseTime.setAttribute("datetime", releaseDate);
-          else skinReleaseTime.removeAttribute("datetime");
+        syncSkinReleaseSummary(item.id);
+
+        {
+
+
+
         }
-        if (skinReleaseReference) skinReleaseReference.hidden = !isReferenceDate;
-        if (skinReleaseVersion) skinReleaseVersion.hidden = !releaseVersion;
-        if (skinReleaseVersionValue) skinReleaseVersionValue.textContent = releaseVersion ?? "";
+
+
+
         if (skinChampionSummary) skinChampionSummary.hidden = false;
         if (skinChampionSlot) {
           skinChampionSlot.className = "";
@@ -894,6 +929,10 @@ export function createRuntimeDetailRenderer(
         chromas.appendChild(chromaHeading);
         const chromaGrid = document.createElement("div");
         chromaGrid.className = "runtime-chroma-grid";
+        const populateChromaGrid = () => {
+          chromaPopoverCleanups.forEach((cleanup) => cleanup());
+          chromaPopoverCleanups = [];
+          chromaGrid.replaceChildren();
         if (item.chromaImageUrl) {
           chromaGrid.appendChild(
             createChromaCard({
@@ -958,6 +997,13 @@ export function createRuntimeDetailRenderer(
           card.dataset.chromaId = String(chroma.id);
           chromaGrid.appendChild(card);
         });
+        };
+        populateChromaGrid();
+        rerenderActiveChromaGrid = () => {
+          if (chromaGrid.isConnected && item.chromas.some((chroma) => Boolean(chromaLinks[String(chroma.id)]))) {
+            populateChromaGrid();
+          }
+        };
         chromas.addEventListener("media-preview-close", (event) => {
           const trigger = (event as CustomEvent<HTMLElement>).detail;
           const toggle = trigger

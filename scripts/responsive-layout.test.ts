@@ -20,7 +20,7 @@ describe('responsive layout contract', () => {
     expect(css).toContain('.runtime-detail--entity:has(> .runtime-detail-summary--skin) > .runtime-lede { margin-block: 0; }');
     expect(css).not.toContain('.runtime-entity-detail-summary--skin .runtime-entity-description-skeleton { margin-bottom:');
     const summary = source('src/components/RuntimeDetailSummary.astro');
-    expect(summary).toMatch(/\.runtime-source\.runtime-detail-summary--skin \{[^}]*width: 100%;[^}]*margin: 0; padding: 0; gap: var\(--space-2\)/);
+    expect(summary).toMatch(/\.runtime-source\.runtime-detail-summary--skin \{[^}]*width: 100%;[^}]*margin: 0; padding: 0; gap: var\(--space-1\) var\(--space-2\)/);
     expect(summary).toContain('skinSummaryPlaceholderWidths.map');
     expect(summary).toMatch(/\[data-runtime-summary-loading\] > \.runtime-skin-summary-skeleton \{[^}]*flex-wrap: wrap; gap: inherit/);
     expect(summary).toContain("data-summary-icon-tooltip={isZh ? '上架时间' : 'Release date'}");
@@ -46,13 +46,13 @@ describe('responsive layout contract', () => {
   it('keeps the complete detail list visible on desktop and collapsible on mobile', () => {
     const detail = source('src/pages/chromas/[slug].astro');
     expect(detail).not.toContain('class="detail-poster-copy"');
-    expect(detail).toContain('class="detail-preview-hint"');
-    expect(detail).toContain('<details class="detail-info-disclosure" open>');
-    expect(detail).toContain("matchMedia('(min-width: 768px)')");
-    expect(detail).toContain('class="sr-only detail-accessible-title"');
-    expect(detail).toContain('.detail-info-disclosure:not([open])>.detail-info-body,.detail-info-body{display:block}');
-    expect(detail).toMatch(/@media\(max-width:767px\)[\s\S]*?\.detail-info-disclosure:not\(\[open]\)>\.detail-info-body\{display:none}/);
-    for (const label of ['Category', 'Category icon', 'Colors', 'Description', 'Chroma parent skin', 'Skinlines', 'Universes', 'Champions', 'Patch']) {
+    expect(detail).toContain('<RuntimeDetailSummary locale={locale} kind="chroma">');
+    expect(detail).toContain('class="detail-title-row"');
+    expect(detail).toContain('class="detail-artwork-section"');
+    expect(detail).toContain('class="sr-only"');
+    expect(detail).toContain('class="detail-summary"');
+    expect(detail).toContain('@media(max-width:767px)');
+    for (const label of ['Category', 'Chroma parent skin', 'Champion', 'Skinlines', 'Universes', 'Patch', 'More']) {
       expect(detail).toContain(label);
     }
   });
@@ -87,7 +87,7 @@ describe('responsive layout contract', () => {
       .flatMap(([, rules]) => [...(rules ?? '').matchAll(/([^{}]+)\{([^{}]*)\}/g)])
       .filter(([, selector]) => /\bbutton\b|\.button\b|\.ant-btn\b|\.cn-input\b|\.ant-select\b|\.ant-radio-button\b|\.card__tab\b|\.language-toggle\b/.test(selector ?? ''))
       .map(([, , declarations]) => declarations);
-    expect(responsiveControlRules.join('\n')).not.toMatch(/(?:^|;)\s*(?:min-)?height\s*:/);
+    expect(responsiveControlRules.join('\n')).not.toMatch(/(?:^|;)\s*(?:min-)?height\s*:(?!\s*var\(--control-height)/);
 
     expect(css).not.toContain('min-width:320px');
     expect(css).toMatch(/\.chroma-grid\{[^}]*grid-template-columns:repeat\(3/);
@@ -99,13 +99,13 @@ describe('responsive layout contract', () => {
     const viewer = source('src/components/ImageViewer.astro');
     const about = source('src/pages/about.astro');
     const actions = source('src/components/DetailActionMenu.astro');
-    expect(viewer).toContain('100dvh');
-    expect(viewer).toContain('width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0');
-    expect(viewer).toContain('width:auto;height:auto;max-width:100vw;max-height:100dvh;margin:auto');
+    expect(viewer).toContain('data-media-preview-trigger');
+    expect(source('src/components/MediaViewer.astro')).toContain('class="ant-image-preview-root"');
+    expect(source('src/components/MediaViewer.astro')).toContain('data-media-viewer-content');
     expect(viewer).not.toContain('aspect-ratio:16/9');
-    expect(viewer).toContain('safe-area-inset-top');
-    expect(viewer).toContain('class="viewer-controls"');
-    expect(viewer).toContain('position:fixed');
+    expect(source('src/styles/global.css')).toContain('100dvh');
+    expect(source('src/components/MediaViewer.astro')).toContain('class="ant-image-preview-actions"');
+    expect(source('src/styles/global.css')).toContain('.ant-image-preview-root');
     expect(about).toContain('<BaseLayout');
     expect(source('src/layouts/BaseLayout.astro')).toContain("import '../styles/article.css'");
     expect(source('src/styles/article.css')).toMatch(/\.about-page[^\{]*\{[^}]*var\(--page-gutter\)/);
@@ -127,35 +127,36 @@ describe('responsive layout contract', () => {
 
   it('centers the header language toggle label in both axes', () => {
     const layout = source('src/layouts/BaseLayout.astro');
-    expect(layout).toContain('.language-toggle { display: inline-flex; align-items: center; justify-content: center;');
+    expect(layout).toContain('class="ant-btn ant-btn-variant-text ant-btn-icon-only language-toggle"');
+    expect(layout).toContain('.language-toggle-mark { position:relative; width:1em; height:1em; }');
   });
 
   it('uses medium detail background artwork while keeping the content and preview large', () => {
     const detail = source('src/pages/chromas/[slug].astro');
     const viewer = source('src/components/ImageViewer.astro');
-    expect(detail).toContain('const mobileImage = imageUrl(chroma.images.medium)');
-    expect(detail).toContain('<source media="(max-width: 767px)" srcset={mobileImage}');
+    expect(detail).toContain('const mediumImage = imageUrl(chroma.images.medium)');
+    expect(detail).toContain('<source media="(max-width: 767px)" srcset={mediumImage}');
     expect(detail).toContain("data-fallback={sourceImageUrl('medium', chroma.instanceId)}");
     const viewerUsage = detail.match(/<ImageViewer[\s\S]*?\/>/)?.[0];
     expect(viewerUsage).toBeDefined();
     expect(viewerUsage).not.toContain('mobileSrc=');
     expect(viewerUsage).not.toContain('mobileFallback=');
-    expect(viewer).toContain('<img class="viewer-full" src={src}');
-    expect(detail).toContain('.detail-image :global(.viewer-image){height:auto;object-fit:contain}');
+    expect(viewer).toContain('<img class="viewer-image" src={src}');
+    expect(detail).toContain('.detail-image :global(.viewer-image){height:100%;object-fit:cover}');
   });
 
   it('orders uncropped mobile detail content over a first-screen background', () => {
     const detail = source('src/pages/chromas/[slug].astro');
     const css = source('src/styles/global.css');
-    const hintIndex = detail.indexOf('class="detail-preview-hint"');
+    const summaryIndex = detail.indexOf('class="detail-summary"');
     const titleIndex = detail.indexOf('class="detail-title-row"');
-    const detailsIndex = detail.indexOf('<details class="detail-info-disclosure"');
+    const artworkIndex = detail.indexOf('class="detail-artwork-section"');
     expect(css).toContain('.detail-image{width:100%;height:auto;aspect-ratio:auto;');
-    expect(detail).toContain("{isZh ? '点击图片预览' : 'Click the image to preview'}");
-    expect(hintIndex).toBeGreaterThan(-1);
-    expect(hintIndex).toBeLessThan(titleIndex);
-    expect(titleIndex).toBeLessThan(detailsIndex);
-    expect(detail).toContain('height:100svh;');
+    expect(detail).toContain('page-backdrop page-backdrop--behind page-backdrop--detail detail-background');
+    expect(titleIndex).toBeGreaterThan(-1);
+    expect(titleIndex).toBeLessThan(summaryIndex);
+    expect(summaryIndex).toBeLessThan(artworkIndex);
+    expect(detail).toContain('page-backdrop--detail');
     expect(detail).not.toContain('.detail-background{height:540px}');
   });
 

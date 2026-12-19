@@ -12,8 +12,9 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-const googleTagHead = `<head><script async src="${GOOGLE_TAG_SCRIPT}"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}${GOOGLE_TAG_INIT}</script></head>`;
-const page = (body = '', adsDisabled = false) => `<html${adsDisabled ? ' data-ads-disabled' : ''}>${googleTagHead}<body>${body}</body></html>`;
+const googleTagHead = (extraHead = '') => `<head><script async src="${GOOGLE_TAG_SCRIPT}"></script>${extraHead}<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}${GOOGLE_TAG_INIT}</script></head>`;
+const page = (body = '', adsDisabled = false, extraHead = '') => `<html${adsDisabled ? ' data-ads-disabled' : ''}>${googleTagHead(extraHead)}<body>${body}</body></html>`;
+const adsenseHeadScript = `<script async src="${AD_SCRIPT_URLS.adsense}" crossorigin="anonymous"></script>`;
 const adSlot = (provider: 'adsterra' | 'adsense' = 'adsterra', placement = 'page', attributes = '') =>
   `<aside data-ad-boundary="${placement}" data-ad-provider="${provider}" data-ad-script="${AD_SCRIPT_URLS[provider]}" data-ad-init="${provider === 'adsterra' ? 'inline-script' : 'adsbygoogle'}"${attributes}></aside>`;
 
@@ -22,10 +23,11 @@ describe('build audit', () => {
     const root = mkdtempSync(join(tmpdir(), 'audit-'));
     roots.push(root);
     const ad = provider === 'none' ? '' : adSlot(provider, 'page', provider === 'adsense' ? ' data-ad-slot="12345"' : '');
-    writeFileSync(join(root, 'index.html'), page(`<link rel="canonical" href="https://chromaart.lol/">${ad}`));
+    const extraHead = provider === 'adsense' ? adsenseHeadScript : '';
+    writeFileSync(join(root, 'index.html'), page(`<link rel="canonical" href="https://chromaart.lol/">${ad}`, false, extraHead));
     writeFileSync(join(root, '404.html'), page());
     mkdirSync(join(root, 'zh-cn'));
-    writeFileSync(join(root, 'zh-cn', 'index.html'), page(`<link rel="canonical" href="https://chromaart.lol/zh-cn/">${ad}`));
+    writeFileSync(join(root, 'zh-cn', 'index.html'), page(`<link rel="canonical" href="https://chromaart.lol/zh-cn/">${ad}`, false, extraHead));
     mkdirSync(join(root, '_astro'));
     writeFileSync(join(root, '_astro', 'page.D4gH3x.js'), 'console.log("static")');
     return root;
@@ -85,12 +87,12 @@ describe('build audit', () => {
   it('allows a new bilingual page to explicitly disable ads without registering its route', () => {
     const root = createBuild();
     for (const prefix of ['', 'zh-cn/']) {
-      mkdirSync(join(root, prefix, 'contact'), { recursive: true });
-      writeFileSync(join(root, prefix, 'contact', 'index.html'), page(`<link rel="canonical" href="https://chromaart.lol/${prefix}contact/">`, true));
+      mkdirSync(join(root, prefix, 'custom-ad-free'), { recursive: true });
+      writeFileSync(join(root, prefix, 'custom-ad-free', 'index.html'), page(`<link rel="canonical" href="https://chromaart.lol/${prefix}custom-ad-free/">`, true));
     }
     expect(() => auditBuild(root)).not.toThrow();
 
-    writeFileSync(join(root, 'contact', 'index.html'), page('<link rel="canonical" href="https://chromaart.lol/contact/">'));
+    writeFileSync(join(root, 'custom-ad-free', 'index.html'), page('<link rel="canonical" href="https://chromaart.lol/custom-ad-free/">'));
     expect(() => auditBuild(root)).toThrow(/exactly one adsterra/i);
   });
 

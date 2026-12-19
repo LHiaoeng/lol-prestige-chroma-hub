@@ -1,7 +1,9 @@
 /* Shared long-form typography and spacing for editorial and policy pages. */
 .blog-article,
 .about-page,
-.privacy-page {
+.privacy-page,
+.terms-page,
+.contact-page {
   width: min(var(--content-width), calc(100% - (var(--page-gutter) * 2)));
   margin-inline: auto;
   padding: 0 0 var(--space-5);
@@ -15,7 +17,9 @@
 .blog-article .article-header { margin-bottom: var(--space-4); }
 .blog-article .article-header h1,
 .about-page h1,
-.privacy-page h1 {
+.privacy-page h1,
+.terms-page h1,
+.contact-page h1 {
   margin: 0 0 var(--space-3);
   color: var(--text);
   font-size: var(--font-size-headline-lg);
@@ -27,26 +31,37 @@
 .blog-article .article-deck { margin: 0 0 var(--space-3); color: var(--muted); font-size: var(--font-size-title); line-height: 1.75; }
 .blog-article .article-meta,
 .about-page .editorial-meta,
-.privacy-page .effective-date { color: var(--muted); font-size: var(--font-size-small); line-height: var(--line-height-small); }
+.privacy-page .effective-date,
+.terms-page .effective-date { color: var(--muted); font-size: var(--font-size-small); line-height: var(--line-height-small); }
 .blog-article .article-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
 .blog-article .kicker { color: var(--gold-text); }
 
 .blog-article section,
 .about-page section,
-.privacy-page section { margin-top: var(--space-4); }
+.privacy-page section,
+.terms-page section,
+.contact-page section { margin-top: var(--space-4); }
 .blog-article h2,
 .about-page h2,
-.privacy-page h2 { margin: 0 0 var(--space-3); color: var(--gold-text); font-size: var(--font-size-headline-md); font-weight: 600; line-height: var(--line-height-headline-md); }
+.privacy-page h2,
+.terms-page h2,
+.contact-page h2 { margin: 0 0 var(--space-3); color: var(--gold-text); font-size: var(--font-size-headline-md); font-weight: 600; line-height: var(--line-height-headline-md); }
 .blog-article h3,
 .about-page h3,
-.privacy-page h3 { margin: var(--space-4) 0 var(--space-2); color: var(--text); font-size: var(--font-size-headline-sm); font-weight: 600; line-height: var(--line-height-headline-sm); }
+.privacy-page h3,
+.terms-page h3,
+.contact-page h3 { margin: var(--space-4) 0 var(--space-2); color: var(--text); font-size: var(--font-size-headline-sm); font-weight: 600; line-height: var(--line-height-headline-sm); }
 
 .blog-article section p,
 .blog-article ul,
 .blog-article ol,
 .about-page p:not(.editorial-meta),
 .about-page li,
-.privacy-page p {
+.privacy-page p,
+.terms-page p,
+.terms-page li,
+.contact-page p,
+.contact-page li {
   color: var(--text);
   font-size: var(--font-size-title);
   font-weight: 400;
@@ -54,26 +69,42 @@
 }
 .blog-article section p,
 .about-page p:not(.editorial-meta),
-.privacy-page p { margin: 0 0 var(--space-3); }
+.privacy-page p,
+.terms-page p,
+.contact-page p { margin: 0 0 var(--space-3); }
 .blog-article ul,
 .blog-article ol,
 .about-page ul,
-.about-page ol { margin: 0 0 var(--space-3); padding-left: 1.5em; }
+.about-page ol,
+.terms-page ul,
+.terms-page ol,
+.contact-page ul,
+.contact-page ol { margin: 0 0 var(--space-3); padding-left: 1.5em; }
 .blog-article li,
-.about-page li { margin-bottom: var(--space-2); }
+.about-page li,
+.terms-page li,
+.contact-page li { margin-bottom: var(--space-2); }
 .blog-article strong,
 .about-page strong,
-.privacy-page strong { color: var(--text); font-weight: 600; }
+.privacy-page strong,
+.terms-page strong,
+.contact-page strong { color: var(--text); font-weight: 600; }
 
 .blog-article a,
 .about-page a,
-.privacy-page a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
+.privacy-page a,
+.terms-page a,
+.contact-page a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
 .blog-article a:hover,
 .about-page a:hover,
-.privacy-page a:hover { color: var(--gold-hover-text); }
+.privacy-page a:hover,
+.terms-page a:hover,
+.contact-page a:hover { color: var(--gold-hover-text); }
 .blog-article a:focus-visible,
 .about-page a:focus-visible,
-.privacy-page a:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }
+.privacy-page a:focus-visible,
+.terms-page a:focus-visible,
+.contact-page a:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }
 
 .blog-article figure { margin: var(--space-4) 0 0; }
 .blog-article figure.article-hero { margin-top: 0; }
@@ -106,25 +137,38 @@
   .blog-article td { padding: 12px; }
 }
 
-.about-page section { border-top: 1px solid var(--line-subtle); padding-top: var(--space-4); }
-.privacy-page .effective-date { margin-bottom: var(--space-3); }
+.about-page section,
+.terms-page section,
+.contact-page section { border-top: 1px solid var(--line-subtle); padding-top: var(--space-4); }
+.privacy-page .effective-date,
+.terms-page .effective-date { margin-bottom: var(--space-3); }
 
 @media (max-width: 767px) {
   .blog-article,
   .about-page,
-  .privacy-page { padding-bottom: var(--space-5); }
+  .privacy-page,
+  .terms-page,
+  .contact-page { padding-bottom: var(--space-5); }
   .blog-article .article-header { margin-bottom: var(--space-3); }
   .blog-article section,
   .about-page section,
-  .privacy-page section { margin-top: var(--space-4); }
+  .privacy-page section,
+  .terms-page section,
+  .contact-page section { margin-top: var(--space-4); }
   .blog-article h2,
   .about-page h2,
-  .privacy-page h2 { font-size: var(--font-size-headline-sm); line-height: var(--line-height-headline-sm); }
+  .privacy-page h2,
+  .terms-page h2,
+  .contact-page h2 { font-size: var(--font-size-headline-sm); line-height: var(--line-height-headline-sm); }
   .blog-article .article-deck,
   .blog-article section p,
   .blog-article ul,
   .blog-article ol,
   .about-page p:not(.editorial-meta),
   .about-page li,
-  .privacy-page p { line-height: 1.85; }
+  .privacy-page p,
+  .terms-page p,
+  .terms-page li,
+  .contact-page p,
+  .contact-page li { line-height: 1.85; }
 }

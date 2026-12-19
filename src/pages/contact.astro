@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { localizedPath, resolveLocale, type Locale } from '../i18n/config';
+import { SITE } from '../seo/site';
+
+interface Props { locale?: Locale }
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const isZh = locale === 'zh-cn';
+const title = isZh ? '联系我们 | LoL Chroma Art' : 'Contact | LoL Chroma Art';
+const description = isZh
+  ? '联系 LoL Chroma Art 团队：提交皮肤/臻彩资料纠错、版权或合规咨询、隐私请求与合作反馈。'
+  : 'Contact the LoL Chroma Art team for skin or chroma catalog corrections, copyright or compliance notices, privacy inquiries, and feedback.';
+const canonical = new URL(localizedPath(locale, '/contact/'), SITE.origin).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: isZh ? 'zh-CN' : 'en',
+};
+---
+<BaseLayout {title} {description} {canonical} {jsonLd} {locale} ads={false}>
+  <Breadcrumb {locale} items={[
+    { title: isZh ? '首页' : 'Home', href: localizedPath(locale, '/') },
+    { title: isZh ? '联系我们' : 'Contact' },
+  ]} />
+  {!isZh && <article class="contact-page">
+    <h1>Contact Us</h1>
+    <p>LoL Chroma Art is maintained by an independent editorial team. If you spot a catalog error, have a privacy or copyright inquiry, or want to share feedback about the site, you can reach us through the channels below.</p>
+
+    <section>
+      <h2>Direct contact channels</h2>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:lolchromaart@outlook.com">lolchromaart@outlook.com</a> (recommended for corrections, privacy requests, copyright notices, and advertising inquiries).</li>
+        <li><strong>Official X (Twitter):</strong> <a href="https://x.com/LiaoHeng3364" target="_blank" rel="noopener noreferrer">@BreadJ</a> for quick updates and community feedback.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Catalog corrections and data reports</h2>
+      <p>To help us verify and fix an inaccurate skin name, release date, patch number, translation, or missing Prestige Chroma splash art quickly, please include:</p>
+      <ul>
+        <li>The exact page URL on <code>chromaart.lol</code>.</li>
+        <li>The field or statement that needs review and your suggested correction.</li>
+        <li>A first-party reference link or screenshot (such as a Riot Games or League of Legends China Server announcement), if available.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Privacy, copyright, and compliance requests</h2>
+      <p>For questions about cookies, Google AdSense, data handling, or asset usage under Riot Games' <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer">"Legal Jibber Jabber"</a> policy, email <a href="mailto:lolchromaart@outlook.com?subject=LoL%20Chroma%20Art%20Compliance%20Inquiry">lolchromaart@outlook.com</a> with a clear subject line. You can also review our <a href={localizedPath(locale, '/privacy/')}>Privacy Policy</a> and <a href={localizedPath(locale, '/terms/')}>Terms of Service</a>.</p>
+    </section>
+
+    <section>
+      <h2>Response expectations</h2>
+      <p>Because LoL Chroma Art is a fan-maintained site, we review messages in batches and typically respond to email inquiries within 3 to 5 business days. Please note that we cannot assist with Riot Games or Tencent account recovery, billing, or in-game purchases.</p>
+    </section>
+  </article>}
+
+  {isZh && <article class="contact-page">
+    <h1>联系我们</h1>
+    <p>LoL Chroma Art 由独立编辑团队维护。如你发现皮肤或臻彩资料有误、有隐私或版权合规问题需要沟通，或希望提供站点改进建议，可通过以下方式联系我们。</p>
+
+    <section>
+      <h2>联系方式</h2>
+      <ul>
+        <li><strong>电子邮箱：</strong><a href="mailto:lolchromaart@outlook.com">lolchromaart@outlook.com</a>（推荐用于资料纠错、隐私请求、版权声明及广告合作咨询）。</li>
+        <li><strong>官方 X（Twitter）：</strong><a href="https://x.com/LiaoHeng3364" target="_blank" rel="noopener noreferrer">@BreadJ</a>（用于日常更新与社区反馈）。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>资料纠错与补充建议</h2>
+      <p>为便于我们快速核验并修正皮肤名称、发布时间、版本号、翻译或臻彩原画条目，来信时建议附带以下信息：</p>
+      <ul>
+        <li><code>chromaart.lol</code> 上的具体页面链接；</li>
+        <li>需要核对的字段或文案，以及你的修改建议；</li>
+        <li>如有条件，请附上官方公告链接或截图（如 Riot Games 或英雄联盟国服官网公告）。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>隐私、版权与合规咨询</h2>
+      <p>如涉及 Cookie、Google AdSense 广告投放、数据处理，或依据 Riot Games <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer">“Legal Jibber Jabber”</a> 政策的素材使用事宜，请发送邮件至 <a href="mailto:lolchromaart@outlook.com?subject=LoL%20Chroma%20Art%20%E5%90%88%E8%A7%84%E5%92%A8%E8%AF%A2">lolchromaart@outlook.com</a> 并在标题注明事项。你也可以查阅我们的<a href={localizedPath(locale, '/privacy/')}>隐私说明</a>与<a href={localizedPath(locale, '/terms/')}>服务条款</a>。</p>
+    </section>
+
+    <section>
+      <h2>回复说明</h2>
+      <p>本站为爱好者业余维护项目，邮件通常会在 3 至 5 个工作日内查看并回复。请注意，本站无法处理 Riot Games 或腾讯游戏账号找回、充值订单或游戏内购买等官方客服问题。</p>
+    </section>
+  </article>}
+</BaseLayout>

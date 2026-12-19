@@ -2,6 +2,7 @@
 import DownOutlined from './icons/DownOutlined.astro';
 import SummaryActionsIcon from './icons/SummaryActionsIcon.astro';
 import type { Locale } from '../i18n/config';
+import { releaseReferenceLabel } from '../i18n';
 import Divider from './Divider.astro';
 import DomainIcon from './DomainIcon.astro';
 import Icon from './icons/Icon.astro';
@@ -35,7 +36,7 @@ const skinSummaryPlaceholderWidths = isZh ? [4, 14, 8, 8, 10, 5, 6, 4] : [4, 20,
     </span>
     <span class="runtime-entity-relation-summary" hidden data-runtime-skin-release-date>
       <Divider type="vertical" />
-      <span class="runtime-universe-stat"><Icon name="release-date" class="runtime-universe-stat-icon" data-summary-icon-tooltip={isZh ? '上架时间' : 'Release date'} /><time></time><span data-runtime-release-reference hidden>（直营服参考）</span></span>
+      <span class="runtime-universe-stat"><Icon name="release-date" class="runtime-universe-stat-icon" data-summary-icon-tooltip={isZh ? '上架时间' : 'Release date'} /><time></time><span data-runtime-release-reference hidden>{releaseReferenceLabel(locale)}</span></span>
     </span>
     <span class="runtime-entity-relation-summary" hidden data-runtime-skin-release-version>
       <Divider type="vertical" />

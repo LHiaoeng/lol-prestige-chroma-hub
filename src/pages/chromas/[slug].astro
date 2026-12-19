@@ -122,7 +122,23 @@ const championRuntimeUrl = runtimePath('/champions/detail/', { id: Number(chroma
         </div>
       </div>
     </section>
-    {isSummonGuideChroma && <p class="detail-context-link"><a href={summonGuideUrl}>{isZh ? '阅读璀璨臻彩召唤完全指南' : 'Read the complete Brilliant Prestige Chroma Summoning guide'}</a></p>}
+    <section class="detail-editorial-section" aria-labelledby="chroma-overview-heading">
+      <h2 id="chroma-overview-heading">{isZh ? '背景、特色与获取方式说明' : 'Overview, highlights, and how to obtain'}</h2>
+      {isZh ? (
+        <>
+          <p>{chroma.nameZh} 是《英雄联盟》英雄 <strong>{chroma.heroNameZh}</strong> 皮肤 <strong>{chroma.skinNameZh}</strong> 对应的{categoryLabel}，首次关联于 <strong>{chroma.gameVer}</strong> 版本{chroma.skinSets.length > 0 ? `，归属 ${chroma.skinSets.map((item) => item.nameZh).join('、')} 皮肤系列` : ''}{chroma.universes.length > 0 ? `（${chroma.universes.map((item) => item.nameZh).join('、')} 皮肤宇宙）` : ''}。</p>
+          <p>与普通炫彩共用基础皮肤原画不同，中国大陆服为部分臻彩制作了独立的专属臻彩原画。点击上方画作可查看高清大图与配色细节，也可通过上方摘要栏跳转基础皮肤页核对载入图、边框与同英雄其他皮肤。</p>
+          <p><strong>获取方式参考：</strong>臻彩原画通常随中国服限时活动、璀璨臻彩召唤或商城精选轮换推出，版本号仅记录该臻彩首次关联的版本，不代表当前仍在售。具体获取途径与开放时间请以英雄联盟国服客户端及官方公告为准{isSummonGuideChroma ? <>，也可参考本站整理的<a href={summonGuideUrl}>璀璨臻彩召唤完全指南</a></> : ''}。</p>
+        </>
+      ) : (
+        <>
+          <p><strong>{chroma.nameEn}</strong> is a {categoryLabel} for <strong>{chroma.heroNameEn}</strong>'s <strong>{chroma.skinNameEn}</strong> skin in League of Legends, associated with patch <strong>{chroma.gameVer}</strong>{chroma.skinSets.length > 0 ? ` in the ${chroma.skinSets.map((item) => item.nameEn).join(', ')} skinline` : ''}{chroma.universes.length > 0 ? ` (${chroma.universes.map((item) => item.nameEn).join(', ')} universe)` : ''}.</p>
+          <p>Unlike standard chromas that reuse their base skin's splash art, the Tencent-operated League of Legends China Server publishes standalone splash artwork for selected prestige chromas. Open the artwork above to inspect the full-resolution illustration and color palette, or follow the summary links to explore the parent skin, champion, and skinline.</p>
+          <p><strong>Availability and how to obtain:</strong> Prestige Chroma splash arts are typically released through limited-time China Server events, Mythic/Brilliant Summon rotations, or curated store promotions. The listed patch marks the release context rather than guaranteed current availability—check the live game client or official announcements for active purchase requirements{isSummonGuideChroma ? <>, or read our <a href={summonGuideUrl}>Brilliant Prestige Chroma Summoning guide</a></> : ''}.</p>
+        </>
+      )}
+    </section>
+
   </article>
   {relatedGroups.length > 0 && (
     <section class="related detail-related">
@@ -185,7 +201,11 @@ const championRuntimeUrl = runtimePath('/champions/detail/', { id: Number(chroma
   .detail-related :global(.detail-module-divider){margin:var(--space-4) 0}
   .detail-related :global(.related-group){margin:0}
   .detail-related :global(.section-heading){align-items:center;margin-bottom:var(--space-3)}
-  .detail-context-link{margin:16px 0 0;color:var(--muted);font-size:var(--font-size-body);line-height:1.6;text-align:center}.detail-context-link a{color:var(--gold-text);text-decoration:underline;text-underline-offset:3px}
+
+  .detail-editorial-section{display:grid;grid-column:1/-1;gap:var(--space-2);margin-top:var(--space-3);padding:var(--space-4);border:1px solid var(--line-subtle);border-radius:var(--radius-card);background:var(--panel);color:var(--text);font-size:var(--font-size-body);line-height:1.8}
+  .detail-editorial-section h2{margin:0 0 var(--space-1);color:var(--gold-text);font-size:var(--font-size-headline-sm);line-height:var(--line-height-headline-sm);font-weight:600}
+  .detail-editorial-section p{margin:0}
+  .detail-editorial-section a{color:var(--gold-text);text-decoration:underline;text-underline-offset:3px}
   :global(.detail-related-links){line-height:1.7}
   @media(max-width:1599px){
     :global(main:has(> [data-runtime-skin-navigation])) .detail-related{padding-bottom:0}

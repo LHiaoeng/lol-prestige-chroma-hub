@@ -16,6 +16,10 @@ describe("SEO sitemap", () => {
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     expect(xml).toContain("<loc>https://chromaart.lol/about/</loc>");
     expect(xml).toContain("<loc>https://chromaart.lol/privacy/</loc>");
+    expect(xml).toContain("<loc>https://chromaart.lol/terms/</loc>");
+    expect(xml).toContain("<loc>https://chromaart.lol/zh-cn/terms/</loc>");
+    expect(xml).toContain("<loc>https://chromaart.lol/contact/</loc>");
+    expect(xml).toContain("<loc>https://chromaart.lol/zh-cn/contact/</loc>");
     expect(xml).toContain("<loc>https://chromaart.lol/blog/</loc>");
     expect(xml).toContain("<loc>https://chromaart.lol/champions/</loc>");
     expect(xml).toContain("<loc>https://chromaart.lol/zh-cn/champions/</loc>");

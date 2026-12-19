@@ -63,4 +63,31 @@ describe('advertising lifecycle', () => {
     expect(page.queue).toHaveLength(0);
     expect(page.documentRef.createElement).toHaveBeenCalledExactlyOnceWith('script');
   });
+
+  it('reuses a pre-injected head AdSense script and detects load or failure events', async () => {
+    const page = adPage('adsense');
+    const listeners = new Map<string, () => void>();
+    const existingScript = {
+      addEventListener: (event: string, handler: () => void) => { listeners.set(event, handler); },
+      removeEventListener: (event: string) => { listeners.delete(event); },
+    };
+    (page.documentRef as unknown as { readyState: string }).readyState = 'interactive';
+    (page.documentRef.head as unknown as { querySelector: () => typeof existingScript }).querySelector = () => existingScript;
+    bindAdSlots(page.documentRef);
+    expect(page.documentRef.createElement).not.toHaveBeenCalled();
+    expect(page.queue).toHaveLength(0);
+    listeners.get('error')?.();
+    await vi.waitFor(() => expect(page.slot.dataset.adFailed).toBe('true'));
+    expect(page.queue).toHaveLength(0);
+  });
+
+  it('marks pre-injected head AdSense script as failed when document is already complete without loaded flag', async () => {
+    const page = adPage('adsense');
+    const existingScript = { addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    (page.documentRef as unknown as { readyState: string }).readyState = 'complete';
+    (page.documentRef.head as unknown as { querySelector: () => typeof existingScript }).querySelector = () => existingScript;
+    bindAdSlots(page.documentRef);
+    await vi.waitFor(() => expect(page.slot.dataset.adFailed).toBe('true'));
+    expect(page.queue).toHaveLength(0);
+  });
 });

@@ -11,10 +11,6 @@ import RuntimeChannelSwitcher from './RuntimeChannelSwitcher.astro';
 import RuntimeListSummary from './RuntimeListSummary.astro';
 import TypographyParagraph from './TypographyParagraph.astro';
 import RuntimeDetailSummary from './RuntimeDetailSummary.astro';
-import { catalog } from '../data/catalog';
-import { imageUrl, sourceImageUrl } from '../domain/chroma';
-import { skinCatalogReleaseDate, skinCatalogReleaseVersion } from '../domain/skin-catalog';
-import releaseSnapshot from '../../data/skin-release-dates.json';
 
 interface Props {
   readonly page: 'champions' | 'skins' | 'skinlines' | 'universes' | 'pbe-additions';
@@ -48,33 +44,10 @@ const breadcrumbItems = [
   ...(mode === 'detail' && listPath ? [{ title: label, href: listPath, 'data-runtime-channel-link': '' }] : []),
   { title: mode === 'detail' ? (isZh ? `${label}详情` : `${label} detail`) : label, ...(mode === 'detail' ? { 'data-runtime-current-entity': '' } : {}) },
 ];
-const prestigeChromaLinks = page === 'skins' && mode === 'detail'
-  ? JSON.stringify(Object.fromEntries(catalog.map((chroma) => [
-      chroma.skinId,
-      {
-        href: localizedPath(locale, `/chromas/${chroma.slug}/`),
-        imageUrl: imageUrl(chroma.images.medium),
-        fallbackUrl: sourceImageUrl('medium', chroma.instanceId),
-        previewUrl: imageUrl(chroma.images.large),
-        previewFallbackUrl: sourceImageUrl('large', chroma.instanceId),
-        colors: chroma.colors,
-      },
-    ])))
-  : undefined;
-const skinReleases = page === 'skins' && mode === 'detail'
-  ? (() => {
-      const dates = new Map(releaseSnapshot.skins.map((record) => [record.skinId, record] as const));
-      return JSON.stringify(Object.fromEntries(releaseSnapshot.skins.flatMap(({ skinId }) => {
-        const release = skinCatalogReleaseDate({ skinId }, runtimeLocale, dates);
-        const version = skinCatalogReleaseVersion({ skinId }, runtimeLocale, dates);
-        return release || version ? [[skinId, [release?.date, version, release?.source === 'global']]] : [];
-      })));
-    })()
-  : undefined;
 ---
 
 {mode === 'detail' && <div class="page-backdrop page-backdrop--behind page-backdrop--detail" data-runtime-reference-backdrop hidden aria-hidden="true">
-  <img data-runtime-reference-backdrop-image data-placeholder="/placeholder.svg" alt="" width="1920" height="1080" loading="eager" decoding="async" />
+  <img data-runtime-reference-backdrop-image data-placeholder="/placeholder.svg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" />
 </div>}
 <Breadcrumb {locale} items={breadcrumbItems} />
 {showEntityDetailSummary && <div class:list={['runtime-entity-detail-summary', { 'runtime-entity-detail-summary--skin': page === 'skins' }]} data-runtime-entity-detail-summary>
@@ -111,7 +84,7 @@ const skinReleases = page === 'skins' && mode === 'detail'
     <Divider class={showCompactListHeader ? undefined : 'runtime-header-divider'} />
   </header>}
   <section class="runtime-section">
-    <div class="runtime-reference-root" data-runtime-page={page} data-runtime-locale={runtimeLocale} data-runtime-mode={mode} data-runtime-prestige-chroma-links={prestigeChromaLinks} data-runtime-skin-releases={skinReleases} aria-busy="true">
+    <div class="runtime-reference-root" data-runtime-page={page} data-runtime-locale={runtimeLocale} data-runtime-mode={mode} aria-busy="true">
       <p data-runtime-status role="status" aria-live="polite">{isZh ? '正在加载游戏资料…' : 'Loading game reference…'}</p>
       {page === 'skins' && mode === 'detail' && <DetailNavigation {locale} />}
       <div data-runtime-content><Skeleton filterCount={skeletonFilterCount} itemCount={skeletonItemCount} layout={skeletonLayout} showDetailHeader={!showEntityDetailSummary} /></div>
@@ -140,6 +113,23 @@ const skinReleases = page === 'skins' && mode === 'detail'
       </template>
     </div>
     <noscript><p class="runtime-noscript">{isZh ? '请启用 JavaScript 以浏览动态游戏资料。' : 'Enable JavaScript to browse dynamic game references.'}</p></noscript>
+    {page === 'skins' && mode === 'detail' && (
+      <section class="runtime-ssr-guide" aria-labelledby="skin-detail-guide-heading">
+        <Divider />
+        <h2 id="skin-detail-guide-heading">{isZh ? '皮肤详情资料说明' : 'About League of Legends Skin Details'}</h2>
+        {isZh ? (
+          <>
+            <p>本页展示《英雄联盟》单款皮肤的完整美术与版本资料，包括高清原画、居中原画、载入界面图、带边框载入图预览、全套炫彩及关联的中国大陆服臻彩原画入口。</p>
+            <p>你可以在页面顶部切换 <strong>PBE 测试服</strong> 与 <strong>正式服（Live）</strong> 数据通道，查看皮肤所属英雄、皮肤系列、皮肤宇宙、上架日期与对应版本公告；若某款炫彩拥有国服专属臻彩原画，卡片中将提供一键切换与详情页跳转。也可以返回<a href={localizedPath(locale, '/skins/')}>皮肤目录</a>或浏览<a href={localizedPath(locale, '/prestige-chromas/')}>臻彩原画图鉴</a>。</p>
+          </>
+        ) : (
+          <>
+            <p>This reference page compiles complete artwork and release metadata for individual League of Legends skins, including full splash art, centered splash crops, loading screen portraits, bordered loading previews, standard chromas, and linked China-Server Prestige Chroma splash art where available.</p>
+            <p>Use the channel switcher above to compare <strong>PBE</strong> and <strong>Live</strong> game data, inspect the skin's champion, skinline, universe, release date, and patch notes, and preview chroma palettes side by side. You can also explore the full <a href={localizedPath(locale, '/skins/')}>League of Legends Skins directory</a> or browse our curated <a href={localizedPath(locale, '/prestige-chromas/')}>Prestige Chroma Splash Art archive</a>.</p>
+          </>
+        )}
+      </section>
+    )}
   </section>
 </div>
 
@@ -190,5 +180,26 @@ const skinReleases = page === 'skins' && mode === 'detail'
   }
   main:has([data-runtime-reference-backdrop]:not([hidden])) .runtime-toolbar.catalog-sticky-filterbar[data-sticky-pinned]::before {
     opacity: 1;
+  }
+  .runtime-ssr-guide {
+    margin-top: var(--space-5);
+    color: var(--muted);
+    font-size: var(--font-size-body);
+    line-height: 1.8;
+  }
+  .runtime-ssr-guide h2 {
+    margin: var(--space-4) 0 var(--space-2);
+    color: var(--gold-text);
+    font-size: var(--font-size-headline-sm);
+    line-height: var(--line-height-headline-sm);
+    font-weight: 600;
+  }
+  .runtime-ssr-guide p {
+    margin: 0 0 var(--space-2);
+  }
+  .runtime-ssr-guide a {
+    color: var(--gold-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

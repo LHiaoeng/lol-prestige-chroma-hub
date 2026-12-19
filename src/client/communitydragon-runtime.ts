@@ -123,6 +123,86 @@ interface CacheEntry {
 }
 
 const DEFAULT_CHANNEL: RuntimeChannel = "pbe";
+const REQUEST_TIMEOUT_MS = 12_000;
+const MAX_TRANSIENT_RETRIES = 1;
+const RETRY_DELAY_MS = 400;
+
+function delayWithAbort(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.reject(abortError());
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(abortError());
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+async function fetchWithTimeoutAndRetry(
+  fetcher: RuntimeFetcher,
+  url: string,
+  parentSignal: AbortSignal,
+  maxRetries: number,
+): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    if (parentSignal.aborted) throw abortError();
+    const timeoutController = new AbortController();
+    const signal = typeof AbortSignal.any === "function"
+      ? AbortSignal.any([parentSignal, timeoutController.signal])
+      : timeoutController.signal;
+    const onParentAbort = () => timeoutController.abort();
+    if (signal === timeoutController.signal) {
+      parentSignal.addEventListener("abort", onParentAbort, { once: true });
+    }
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      timeoutController.abort();
+    }, REQUEST_TIMEOUT_MS);
+    try {
+      const response = await fetcher(url, {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal,
+      });
+      if (response.status >= 500 && attempt < maxRetries) {
+        void response.body?.cancel();
+        await delayWithAbort(RETRY_DELAY_MS, parentSignal);
+        continue;
+      }
+      return response;
+    } catch (error) {
+      if (parentSignal.aborted && !timedOut) throw abortError();
+      lastError = error;
+      if (attempt < maxRetries) {
+        await delayWithAbort(RETRY_DELAY_MS, parentSignal);
+        continue;
+      }
+      throw new CommunityDragonRuntimeError(
+        "network",
+        timedOut
+          ? `CommunityDragon request timed out: ${url}`
+          : `CommunityDragon request failed: ${url}`,
+        { url, cause: lastError },
+      );
+    } finally {
+      clearTimeout(timer);
+      if (signal === timeoutController.signal) {
+        parentSignal.removeEventListener("abort", onParentAbort);
+      }
+    }
+  }
+  throw new CommunityDragonRuntimeError(
+    "network",
+    `CommunityDragon request failed: ${url}`,
+    { url, cause: lastError },
+  );
+}
 
 function abortError(): CommunityDragonRuntimeError {
   return new CommunityDragonRuntimeError(
@@ -135,6 +215,8 @@ export function createCommunityDragonRuntime(
   fetcher: RuntimeFetcher = fetch,
 ) {
   const completed = new Map<string, unknown>();
+  const resilientFetcher: RuntimeFetcher = (input, init) =>
+    fetchWithTimeoutAndRetry(fetcher, input, init?.signal ?? new AbortController().signal, fetcher === fetch ? MAX_TRANSIENT_RETRIES : 0);
   const inFlight = new Map<string, CacheEntry>();
 
   function validateOptions(
@@ -171,12 +253,13 @@ export function createCommunityDragonRuntime(
       const promise = (async () => {
         let response: Response;
         try {
-          response = await fetcher(url, {
+          response = await resilientFetcher(url, {
             credentials: "omit",
             referrerPolicy: "no-referrer",
             signal: controller.signal,
           });
         } catch (error) {
+          if (error instanceof CommunityDragonRuntimeError) throw error;
           if (controller.signal.aborted) throw abortError();
           throw new CommunityDragonRuntimeError(
             "network",

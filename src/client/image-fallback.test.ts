@@ -10,12 +10,14 @@ class TestSource {
 class TestPicture {
   constructor(private readonly sources: TestSource[]) {}
   querySelectorAll(): TestSource[] { return this.sources; }
+  setAttribute(): void {}
 }
 
 class TestImage {
   dataset: Record<string, string> = {};
   src = 'primary.jpg';
   parentElement: TestPicture | null = null;
+  closest(): TestPicture | null { return null; }
   private listeners: EventListener[] = [];
 
   addEventListener(type: string, listener: EventListener): void {

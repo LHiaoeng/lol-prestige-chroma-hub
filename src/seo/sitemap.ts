@@ -49,6 +49,8 @@ export function renderSitemap(): string {
     "/prestige-chromas/",
     "/about/",
     "/privacy/",
+    "/terms/",
+    "/contact/",
     "/blog/",
     "/champions/",
     "/skins/",

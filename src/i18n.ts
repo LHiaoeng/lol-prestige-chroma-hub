@@ -27,6 +27,10 @@ export function categoryName(categoryId: string, language: Language): string {
   return categoryNames[categoryId]?.[language] ?? categoryNames[categoryId]?.[defaultLanguage] ?? 'Prestige Chroma';
 }
 
+export function releaseReferenceLabel(locale: 'en' | 'zh-cn'): string {
+  return locale === 'zh-cn' ? '（直营服参考）' : ' (Global ref.)';
+}
+
 export {
   SITE_LOCALES,
   alternateUrls,

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { AD_SCRIPT_URLS, resolveAdProvider, type AdProvider } from '../src/domain/ad-policy';
+import { AD_SCRIPT_URLS, adsenseScriptUrl, resolveAdProvider, resolveAdSenseClientId, resolveOptionalAdSenseSlot, type AdProvider } from '../src/domain/ad-policy';
 import { lolCosmeticCatalogs } from '../src/domain/lol-cosmetics';
 
 export const GOOGLE_TAG_SCRIPT = 'https://www.googletagmanager.com/gtm.js?id=GTM-N2XNGMV2';
@@ -31,13 +31,21 @@ export function isSensitiveDeploymentArtifact(file: string): boolean {
 }
 
 const AD_FREE_PATHS = new Set([
-  '/about/', '/privacy/', '/editorial-policy/',
+  '/about/', '/privacy/', '/terms/', '/contact/', '/editorial-policy/',
   '/champions/', '/skins/', '/skinlines/', '/universes/', '/pbe-additions/',
   '/tft/companions/', '/tft/arenas/',
   ...lolCosmeticCatalogs.map(({ slug }) => `/${slug}/`),
 ]);
 
 export function auditBuild(root: string, adProvider: AdProvider = resolveAdProvider(process.env.AD_PROVIDER)): string[] {
+  const adsenseClientId = resolveAdSenseClientId(process.env.ADSENSE_CLIENT_ID);
+  const adsenseUrl = adsenseScriptUrl(adsenseClientId);
+  const adsenseSlotConfigured = Boolean(resolveOptionalAdSenseSlot(process.env.ADSENSE_AD_SLOT));
+  const trackedAdSources = {
+    adsterra: AD_SCRIPT_URLS.adsterra,
+    adsense: adsenseUrl,
+  } as const;
+
   const files: string[] = [];
   const visit = (directory: string) => {
     for (const entry of readdirSync(directory)) {
@@ -66,7 +74,7 @@ export function auditBuild(root: string, adProvider: AdProvider = resolveAdProvi
     const adProviders = [...markup.matchAll(/data-ad-provider="([^"]+)"/g)].map((match) => match[1]);
     const adScripts = [...markup.matchAll(/data-ad-script="([^"]+)"/g)].map((match) => match[1]);
     const adInitializers = [...markup.matchAll(/data-ad-init="([^"]+)"/g)].map((match) => match[1]);
-    const pageAdSources = Object.values(AD_SCRIPT_URLS).filter((source) => html.includes(source));
+    const pageAdSources = Object.values(trackedAdSources).filter((source) => html.includes(source));
     if (file === '404.html') {
       if (/data-ad-/.test(markup) || pageAdSources.length) throw new Error('Advertising is not allowed on the 404 page');
       continue;
@@ -80,25 +88,40 @@ export function auditBuild(root: string, adProvider: AdProvider = resolveAdProvi
       const route = pathname.replace(/^\/zh-cn(?=\/)/, '') || '/';
       const explicitlyAdFree = /<html\b[^>]*\sdata-ads-disabled(?:=""|\s|>)/.test(markup);
       const expectedAd = adProvider !== 'none' && !AD_FREE_PATHS.has(route) && !explicitlyAdFree;
-      if (expectedAd && (adBoundaries.length !== 1 || adProviders[0] !== adProvider)) {
-        throw new Error(`Page must contain exactly one ${adProvider} advertising slot: ${file}`);
-      }
-      const expectedSource = adProvider === 'none' ? undefined : AD_SCRIPT_URLS[adProvider];
+      const expectedSource = adProvider === 'none' ? undefined : trackedAdSources[adProvider];
       const hasOnlySelectedSource = expectedSource
         ? pageAdSources.length === 1 && pageAdSources[0] === expectedSource
         : pageAdSources.length === 0;
       const expectedInitializer = adProvider === 'adsterra' ? 'inline-script' : 'adsbygoogle';
-      if (expectedAd && (!hasOnlySelectedSource
-        || adScripts[0] !== expectedSource
-        || adInitializers[0] !== expectedInitializer)) {
-        throw new Error(`Advertising source or initializer does not match ${adProvider}: ${file}`);
-      }
-      if (!expectedAd && (adBoundaries.length || pageAdSources.length)) throw new Error(`Advertising boundary or source is out of scope: ${file}`);
-      if (adProvider === 'adsense' && expectedAd && !html.includes('data-ad-slot=')) {
-        throw new Error(`AdSense slot has no ad unit ID: ${file}`);
-      }
-      if (expectedAd && /data-ad-deferred(?:=""|\s|>)/.test(markup)) {
-        throw new Error(`Advertising must load with the page, not wait for runtime content: ${file}`);
+
+      if (expectedAd) {
+        const requiresManualSlot = adProvider === 'adsterra' || (adProvider === 'adsense' && adsenseSlotConfigured);
+        if (requiresManualSlot && (adBoundaries.length !== 1 || adProviders[0] !== adProvider)) {
+          throw new Error(`Page must contain exactly one ${adProvider} advertising slot: ${file}`);
+        }
+        if (!hasOnlySelectedSource) {
+          throw new Error(`Advertising source or initializer does not match ${adProvider}: ${file}`);
+        }
+        if (adBoundaries.length === 1) {
+          if (adProviders[0] !== adProvider || adScripts[0] !== expectedSource || adInitializers[0] !== expectedInitializer) {
+            throw new Error(`Advertising source or initializer does not match ${adProvider}: ${file}`);
+          }
+          if (adProvider === 'adsense' && !html.includes('data-ad-slot=')) {
+            throw new Error(`AdSense slot has no ad unit ID: ${file}`);
+          }
+        }
+        if (adProvider === 'adsense') {
+          const headEnd = html.indexOf('</head>');
+          const head = headEnd >= 0 ? html.slice(0, headEnd) : '';
+          if (!head.includes(adsenseUrl)) {
+            throw new Error(`AdSense head script missing on ${file}`);
+          }
+        }
+        if (/data-ad-deferred(?:=""|\s|>)/.test(markup)) {
+          throw new Error(`Advertising must load with the page, not wait for runtime content: ${file}`);
+        }
+      } else if (adBoundaries.length || pageAdSources.length) {
+        throw new Error(`Advertising boundary or source is out of scope: ${file}`);
       }
     }
 

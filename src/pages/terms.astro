@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { localizedPath, resolveLocale, type Locale } from '../i18n/config';
+import { SITE } from '../seo/site';
+
+interface Props { locale?: Locale }
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const isZh = locale === 'zh-cn';
+const title = isZh ? '服务条款 | LoL Chroma Art' : 'Terms of Service | LoL Chroma Art';
+const description = isZh
+  ? '了解 LoL Chroma Art 的使用条款、知识产权与 Riot Games 粉丝站声明、数据准确性说明及免责条款。'
+  : 'Read the Terms of Service for LoL Chroma Art, including fan-site intellectual property notices, acceptable use, data disclaimers, and third-party services.';
+const canonical = new URL(localizedPath(locale, '/terms/'), SITE.origin).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: isZh ? 'zh-CN' : 'en',
+};
+---
+<BaseLayout {title} {description} {canonical} {jsonLd} {locale} ads={false}>
+  <Breadcrumb {locale} items={[
+    { title: isZh ? '首页' : 'Home', href: localizedPath(locale, '/') },
+    { title: isZh ? '服务条款' : 'Terms of Service' },
+  ]} />
+  {!isZh && <article class="terms-page">
+    <h1>Terms of Service</h1>
+    <p class="effective-date">Effective: December 18, 2026</p>
+    <p>By accessing or browsing LoL Chroma Art (<code>chromaart.lol</code>), you agree to these Terms of Service. If you do not agree with these terms, please discontinue use of the site.</p>
+
+    <section>
+      <h2>1. Independent fan-site scope</h2>
+      <p>LoL Chroma Art is an independent, fan-run reference and editorial website covering League of Legends, Teamfight Tactics, and League of Legends: Wild Rift. This site is not affiliated with, sponsored by, or endorsed by Riot Games, Inc. or Tencent.</p>
+      <p>All League of Legends and Teamfight Tactics game assets, champion names, skin names, and artwork remain the property of Riot Games, Inc. and are displayed in accordance with Riot Games' <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer">"Legal Jibber Jabber"</a> policy.</p>
+    </section>
+
+    <section>
+      <h2>2. Permitted use and site content</h2>
+      <p>You may browse, share links to, and quote brief excerpts from our original guides and reference summaries for personal, non-commercial use with attribution to LoL Chroma Art. You agree not to scrape, mirror, or redistribute the site's original editorial text, layout, or compiled catalog data in bulk for commercial purposes, and not to disrupt or attempt to bypass site security or hosting controls.</p>
+    </section>
+
+    <section>
+      <h2>3. Information accuracy and availability disclaimer</h2>
+      <p>Game patches, skin release dates, chroma availability, event mechanics, and PBE content change frequently and can differ between the Riot Global Server and the Tencent-operated China Server. While we verify entries against official announcements and public game data, all content is provided on an "as is" and "as available" basis without warranties of any kind. Always confirm current pricing, drop rates, and availability inside the official game client or official announcements.</p>
+    </section>
+
+    <section>
+      <h2>4. Third-party services, links, and advertising</h2>
+      <p>LoL Chroma Art links to third-party sites (such as Riot Games, League of Legends Wiki, CommunityDragon, SkinSpotlights, and Khada) and may display third-party advertising such as Google AdSense. We do not control or assume responsibility for the content, privacy practices, or availability of external websites or advertisers. Please review our <a href={localizedPath(locale, '/privacy/')}>Privacy Policy</a> for details on cookies, analytics, and advertising opt-out controls.</p>
+    </section>
+
+    <section>
+      <h2>5. Limitation of liability</h2>
+      <p>To the fullest extent permitted by applicable law, LoL Chroma Art and its maintainers shall not be liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, the website or reliance on reference data published here.</p>
+    </section>
+
+    <section>
+      <h2>6. Changes and contact</h2>
+      <p>We may update these Terms of Service when site features or legal requirements change, with updates reflected by the effective date above. For questions, copyright concerns, or corrections, please visit our <a href={localizedPath(locale, '/contact/')}>Contact page</a> or email <a href="mailto:lolchromaart@outlook.com">lolchromaart@outlook.com</a>.</p>
+    </section>
+  </article>}
+
+  {isZh && <article class="terms-page">
+    <h1>服务条款</h1>
+    <p class="effective-date">生效日期：2026 年 12 月 18 日</p>
+    <p>访问或浏览 LoL Chroma Art（<code>chromaart.lol</code>）即表示你同意遵守本服务条款。如你不同意本条款的任何内容，请停止使用本站。</p>
+
+    <section>
+      <h2>1. 独立粉丝站定位与知识产权</h2>
+      <p>LoL Chroma Art 是由爱好者独立维护的游戏资料与专题内容站，涵盖《英雄联盟》《云顶之弈》与《英雄联盟手游》。本站与 Riot Games, Inc. 或腾讯不存在隶属、赞助或官方认可关系。</p>
+      <p>所有《英雄联盟》与《云顶之弈》相关的游戏素材、英雄名称、皮肤名称及原画均归 Riot Games, Inc. 所有，本站依据 Riot Games 的 <a href="https://www.riotgames.com/en/legal" target="_blank" rel="noopener noreferrer">“Legal Jibber Jabber”</a> 政策展示相关素材。</p>
+    </section>
+
+    <section>
+      <h2>2. 允许的使用范围</h2>
+      <p>你可以在个人、非商业用途下浏览本站、分享链接或在注明出处为 LoL Chroma Art 的前提下引用少量原创指南摘录。未经许可，不得批量抓取、镜像或将本站原创文案、页面排版及整理后的目录数据用于商业再分发，也不得干扰站点正常运行或规避托管安全策略。</p>
+    </section>
+
+    <section>
+      <h2>3. 资料准确性与免责声明</h2>
+      <p>游戏版本、皮肤发布时间、炫彩/臻彩获取方式、活动规则与 PBE 内容均可能随时调整，且拳头直营服与腾讯运营的中国大陆服之间可能存在差异。尽管我们会尽力依据官方公告与公开游戏资料核验信息，但本站所有内容均按“现状”和“可用”基础提供，不作任何明示或默示担保。实际售卖状态、价格与活动规则请以游戏客户端与官方公告为准。</p>
+    </section>
+
+    <section>
+      <h2>4. 第三方服务、外部链接与广告</h2>
+      <p>本站包含指向外部网站（如 Riot Games、League of Legends Wiki、CommunityDragon、SkinSpotlights、Khada 等）的链接，并可能通过 Google AdSense 等第三方服务展示广告。本站不控制外部网站或广告商的内容、可用性及隐私做法。关于 Cookie、访问统计与个性化广告退出方式，请查阅我们的<a href={localizedPath(locale, '/privacy/')}>隐私说明</a>。</p>
+    </section>
+
+    <section>
+      <h2>5. 责任限制</h2>
+      <p>在适用法律允许的最大范围内，LoL Chroma Art 及其维护者不对因使用或无法使用本站、或因依赖本站所载参考信息而产生的任何间接、附带或后果性损失承担责任。</p>
+    </section>
+
+    <section>
+      <h2>6. 条款变更与联系方式</h2>
+      <p>当站点功能或合规要求发生变化时，我们可能更新本服务条款，并通过上方生效日期标明修订时间。如有疑问、版权反馈或资料纠错，请访问<a href={localizedPath(locale, '/contact/')}>联系我们</a>页面，或致信 <a href="mailto:lolchromaart@outlook.com">lolchromaart@outlook.com</a>。</p>
+    </section>
+  </article>}
+</BaseLayout>

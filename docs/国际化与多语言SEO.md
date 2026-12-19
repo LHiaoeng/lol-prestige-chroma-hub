@@ -75,6 +75,6 @@ pnpm data:validate
 pnpm release:build
 ```
 
-发布前抽查英文与简体首页、博客列表、文章、静态臻彩详情、运行时目录壳、About、Privacy、404 与 sitemap，确认可索引页面 canonical 自引用、alternate 双向、运行时详情 `noindex`、站内链接保持当前语言，且构建产物不包含完整 `prestige-chromas.json`。
+发布前抽查英文与简体首页、博客列表、文章、静态臻彩详情、运行时目录壳、About、Privacy、Terms、Contact、404 与 sitemap，确认可索引页面（含 `/skins/detail/`）canonical 自引用、alternate 双向、站内链接保持当前语言，且构建产物不包含完整 `prestige-chromas.json`。
 
 用本地 Wrangler 验证中文浏览器的首页跳转、不带 `Accept-Language` 的英文首页、站内导航、手动选择优先级及普通内页。检查两种语言的页头在桌面、手机和禁用 JavaScript 时均可切换。

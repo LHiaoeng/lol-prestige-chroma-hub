@@ -1,0 +1,90 @@
+# Cloudflare Workers Static Assets response headers
+# Immutable hashed Astro JS/CSS bundles
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Public static pages (skin details, chroma details, guides, legal pages)
+# Note: / and /_language/ are handled first by src/worker.ts with Cache-Control: private, no-store
+/skins/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/zh-cn/skins/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/chromas/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/chromas/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/blog/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/blog/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/about/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/about/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/privacy/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/privacy/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/terms/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/terms/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/contact/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/contact/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/prestige-chromas/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/prestige-chromas/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/champions/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/zh-cn/champions/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/skinlines/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/zh-cn/skinlines/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/universes/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/zh-cn/universes/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/pbe-additions/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/zh-cn/pbe-additions/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/tft/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/zh-cn/tft/*
+  Cache-Control: public, max-age=600, s-maxage=86400, stale-while-revalidate=604800
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/ads.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400

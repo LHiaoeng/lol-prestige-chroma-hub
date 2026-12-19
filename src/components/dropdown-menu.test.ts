@@ -22,8 +22,8 @@ it("renders both header menus with icon-bearing menu items", () => {
   }
   const tftMenu = layout.split('<Dropdown id="tft-browse-nav">')[1]?.split("</Dropdown>")[0];
   expect(tftMenu).not.toContain("', '/tft/')");
-  expect(tftMenu).toContain('<DomainIcon name="tft-companions" class="ant-dropdown-menu-item-icon" />');
-  expect(tftMenu).toContain('<DomainIcon name="tft-arenas" class="ant-dropdown-menu-item-icon" />');
+  expect(tftMenu).toContain('<TftCatalogIcon catalog="companions" class="ant-dropdown-menu-item-icon" />');
+  expect(tftMenu).toContain('<TftCatalogIcon catalog="arenas" class="ant-dropdown-menu-item-icon" />');
 });
 
 it('offers a right-aligned bilingual theme menu with the three saved preferences', () => {

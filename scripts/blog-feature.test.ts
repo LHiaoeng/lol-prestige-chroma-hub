@@ -257,10 +257,10 @@ describe('blog feature contract', () => {
     const backdrop = source('src/components/ResponsiveHeroBackdrop.astro');
     expect(page).toContain("const backgroundChroma = catalog.find((item) => item.rank === 1)");
     expect(page).toContain('<section class="blog-hero" data-backdrop-scope>');
-    expect(page).toContain('<div class="blog-backdrop">');
+    expect(page).toContain('<div class="page-backdrop page-backdrop--behind blog-backdrop">');
     expect(page).toContain('largeSrc={imageUrl(backgroundChroma.images.large)}');
     expect(page).toContain('mediumSrc={imageUrl(backgroundChroma.images.medium)}');
-    expect(page).toContain('height:100svh; min-height:calc(480px + var(--site-header-height))');
+    expect(page).toContain('min-height:100svh;');
     expect(page.match(/<section class="blog-hero"[\s\S]*?<section class="blog-index">/)?.[0]).toBeDefined();
     expect(backdrop).toContain('<source media="(max-width: 767px)" srcset={mediumSrc}');
     expect(backdrop).toMatch(/<img\s+data-backdrop-image\s+src=\{largeSrc\}/);
@@ -318,7 +318,7 @@ describe('blog feature contract', () => {
       'How to obtain prestige chromas',
       'Design philosophy',
       'Cultural content and collaborations',
-      '什么是臻彩？',
+      '臻彩的定义与使用条件',
       '臻彩原画展示',
       '臻彩的核心特征',
       '臻彩藏馆系统',
@@ -897,7 +897,7 @@ describe('blog feature contract', () => {
     expect(page).toContain('神话品质');
     expect(page).toContain("import BlogChromaGrid from '../../components/BlogChromaGrid.astro'");
     expect(page).toContain("import BlogPrestigeChromaCard from '../../components/BlogPrestigeChromaCard.astro'");
-    expect(page).toContain('<BlogChromaGrid columns={3}>');
+    expect(page).toContain('<BlogChromaGrid>');
     expect(page).not.toContain('imageUrl(chroma.images.medium)');
     expect(page).not.toContain('ChromaColorCircle');
     expect(page).toContain('data-alt-en=');
@@ -949,7 +949,7 @@ describe('blog feature contract', () => {
     expect(page).toContain('神话品质');
     expect(page).toContain("import BlogChromaGrid from '../../components/BlogChromaGrid.astro'");
     expect(page).toContain("import BlogPrestigeChromaCard from '../../components/BlogPrestigeChromaCard.astro'");
-    expect(page).toContain('<BlogChromaGrid columns={3}>');
+    expect(page).toContain('<BlogChromaGrid>');
     expect(page).not.toContain('imageUrl(chroma.images.medium)');
     expect(page).not.toContain('ChromaColorCircle');
     expect(page).toContain('data-alt-en=');
@@ -1000,7 +1000,7 @@ describe('blog feature contract', () => {
     expect(page).toContain("href={localizedPath(locale, '/blog/prestige-chroma-summon-2026-21/')}");
     expect(page).toContain('class="official-source-link"');
     expect(page).toContain('https://lol.qq.com/news/detail.shtml?docid=5082358224246800614');
-    expect(page).toContain('https://lol.qq.com/act/a202610168353tendraws37/index.html');
+    expect(page).toContain('const eventUrl = currentSummonSession.eventUrl;');
     expect(page).toContain('Prestige Spirit Blossom Lux');
     expect(page).toContain('至臻皮肤 灵魂莲华 拉克丝');
     expect(page).toContain("import BlogChromaGrid from '../../components/BlogChromaGrid.astro'");
@@ -1020,7 +1020,7 @@ describe('blog feature contract', () => {
     expect(page).toContain("'Spirit Blossom Zyra (Tanzanite)'");
     expect(page).toContain("'Cafe Cuties Poppy (Sandstone)'");
     expect(page).toContain('summon-table');
-    expect(page.match(/<details>/g)).toHaveLength(5);
+    expect(page.match(/<details>/g)).toHaveLength(2);
     expect(page.match(/<figure/g)).toHaveLength(2);
     expect(page).toContain('article.coverUrl');
     for (const heading of [
