@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BlogAdjacentNavigation from '../../components/BlogAdjacentNavigation.astro';
+import BlogPrestigeChromaCard from '../../components/BlogPrestigeChromaCard.astro';
+import BlogChromaGrid from '../../components/BlogChromaGrid.astro';
+import { blogArticles, formatBlogDate } from '../../blog/articles';
+import { catalog } from '../../data/catalog';
+import { imageUrl, sourceImageUrl, type Chroma } from '../../domain/chroma';
+import { localizedPath, resolveLocale, type Locale } from '../../i18n/config';
+import { SITE } from '../../seo/site';
+
+interface Props { locale?: Locale }
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const isZh = locale === 'zh-cn';
+const article = blogArticles.find((entry) => entry.slug === 'patch-26-24-immortal-journey-prestige-chromas');
+if (!article) throw new Error('Patch 26.24 extra Immortal Journey prestige chroma article metadata is missing');
+
+const EXTRA_SKIN_IDS = [16072, 114109, 40074, 39073] as const;
+const extraChromas: Chroma[] = EXTRA_SKIN_IDS.map((skinId) => {
+  const entry = catalog.find((item) => item.skinId === skinId);
+  if (!entry) throw new Error(`Missing prestige chroma for skinId ${skinId}`);
+  return entry;
+});
+
+const patchChromas: Chroma[] = catalog.filter((item) => item.gameVer === '26.24');
+const patchDiamondCount = patchChromas.filter((item) => item.categoryName === '钻石臻彩').length;
+const patchStandardCount = patchChromas.filter((item) => item.categoryName === '臻彩').length;
+const immortalJourneyChromas = catalog.filter((item) => item.skinSets.some((set) => set.id === 81));
+const immortalJourneyDiamondCount = immortalJourneyChromas.filter((item) => item.categoryName === '钻石臻彩').length;
+
+const [soraka, fiora, janna, irelia] = extraChromas;
+
+const title = `${isZh ? article.titleZh : article.titleEn} | ${SITE.name}`;
+const description = isZh ? article.summaryZh : article.summaryEn;
+const canonical = new URL(localizedPath(locale, article.href), SITE.origin).toString();
+const homeUrl = new URL(localizedPath(locale, '/'), SITE.origin).toString();
+const blogUrl = new URL(localizedPath(locale, '/blog/'), SITE.origin).toString();
+const earlierPatchHref = localizedPath(locale, '/blog/patch-26-24-prestige-chromas/');
+const skinlineHref = localizedPath(locale, '/skinlines/detail/?id=81');
+const universeHref = localizedPath(locale, '/universes/detail/?id=30');
+const chromaHref = (chroma: Chroma) => localizedPath(locale, `/chromas/${chroma.slug}/`);
+const skinHref = (chroma: Chroma) => localizedPath(locale, `/skins/detail/?id=${chroma.sourceSkinId}&champion=${chroma.heroId}`);
+const heroHref = (chroma: Chroma) => localizedPath(locale, `/champions/detail/?id=${chroma.heroId}&channel=latest`);
+
+const faqEntries = isZh ? [
+  {
+    question: '26.24 版本这次额外新增了哪 4 款臻彩？',
+    answer: '共 4 款，全部为玉剑传说系列的钻石臻彩：玉剑传说 星仙子 玉衡（索拉卡）、玉剑传说 无双 开阳（菲奥娜）、玉剑传说 风仙子 天璇（迦娜）、玉剑传说 舞剑仙 瑶光（艾瑞莉娅）。加上此前已收录的 12 款，26.24 版本在目录中共计 16 款臻彩。',
+  },
+  {
+    question: '这 4 款臻彩的获取方式和上线时间是什么？',
+    answer: '当前目录数据尚未收录这 4 款臻彩的具体获取途径和开放时间，后续需以中国大陆服官方活动或商城公告为准。使用臻彩前，需先拥有对应的所属皮肤。',
+  },
+  {
+    question: '这 4 款中文命名有什么共同点？',
+    answer: '四款副标题玉衡、开阳、天璇、瑶光均取自北斗七星的星名，同时四款在目录中全部归类为钻石臻彩，所属系列与宇宙均为玉剑传说。',
+  },
+] : [
+  {
+    question: 'Which four extra prestige chromas were added in LoL Patch 26.24?',
+    answer: 'All four belong to the Immortal Journey skinline at Diamond tier: Immortal Journey Soraka (Halcyon), Soaring Sword Fiora (Aureate), Sacred Sword Janna (Windborn), and Divine Sword Irelia (Cloudmist). Combined with the 12 entries covered earlier, Patch 26.24 now totals 16 prestige chromas in the catalog.',
+  },
+  {
+    question: 'How and when can players get these four prestige chromas?',
+    answer: 'Specific acquisition methods and release dates are not yet recorded in the catalog. Watch for upcoming China Server event or shop announcements, and remember that each prestige chroma requires owning its corresponding base skin.',
+  },
+  {
+    question: 'What do the four Chinese subtitles have in common?',
+    answer: 'Their Chinese subtitles — Yuheng (玉衡), Kaiyang (开阳), Tianxuan (天璇), and Yaoguang (瑶光) — are all star names from the Big Dipper. All four are cataloged as Diamond tier entries under the Immortal Journey skinline and universe.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: isZh ? article.titleZh : article.titleEn,
+    description,
+    image: imageUrl(soraka.images.large),
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    url: canonical,
+    mainEntityOfPage: canonical,
+    inLanguage: isZh ? 'zh-CN' : 'en',
+    articleSection: isZh ? '英雄联盟臻彩' : 'League of Legends Prestige Chroma',
+    keywords: isZh
+      ? '英雄联盟26.24, 玉剑传说, 钻石臻彩, 星仙子 玉衡, 无双 开阳, 风仙子 天璇, 舞剑仙 瑶光, 臻彩原画'
+      : 'LoL Patch 26.24, Immortal Journey, Diamond Prestige Chroma, Soraka Halcyon, Fiora Aureate, Janna Windborn, Irelia Cloudmist',
+    about: { '@type': 'VideoGame', name: 'League of Legends' },
+    isPartOf: { '@type': 'Blog', name: isZh ? 'LoL Chroma Art 博客' : 'LoL Chroma Art Blog', url: blogUrl },
+    author: { '@type': 'Organization', name: 'LoL Chroma Art Editorial Team', url: homeUrl },
+    publisher: { '@type': 'Organization', name: SITE.name, url: homeUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isZh ? '首页' : 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: isZh ? '博客' : 'Blog', item: blogUrl },
+      { '@type': 'ListItem', position: 3, name: isZh ? article.titleZh : article.titleEn, item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: isZh ? '26.24 版本额外新增 4 款臻彩列表' : 'LoL Patch 26.24 Extra 4 Prestige Chromas',
+    numberOfItems: extraChromas.length,
+    itemListElement: extraChromas.map((chroma, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: isZh ? chroma.nameZh : chroma.nameEn,
+        url: new URL(localizedPath(locale, `/chromas/${chroma.slug}/`), SITE.origin).toString(),
+        image: imageUrl(chroma.images.large),
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
+---
+<BaseLayout {title} {description} {canonical} image={article.coverUrl} ogType="article" publishedTime={article.publishedAt} modifiedTime={article.publishedAt} {jsonLd} {locale} adPlacement="editorial-article">
+  <Breadcrumb article {locale} items={[
+    { title: isZh ? '首页' : 'Home', href: localizedPath(locale, '/') },
+    { title: isZh ? '博客' : 'Blog', href: localizedPath(locale, '/blog/') },
+    { title: isZh ? '26.24 版本追加臻彩' : 'Patch 26.24 Extra Chromas' },
+  ]} />
+
+  <article class="blog-article">
+    <header class="article-header">
+      <p class="kicker">{isZh ? '26.24 版本 · 目录追加' : 'PATCH 26.24 · CATALOG UPDATE'}</p>
+      <h1>{isZh ? article.titleZh : article.titleEn}</h1>
+      <p class="article-deck">{isZh
+        ? `在先前的 ${patchChromas.length - extraChromas.length} 款条目之外，26.24 版本额外新增 ${extraChromas.length} 款玉剑传说钻石臻彩，当前版本目录总量增至 ${patchChromas.length} 款（${patchDiamondCount} 款钻石臻彩、${patchStandardCount} 款普通臻彩）。`
+        : `Four extra Immortal Journey Diamond tier entries join the ${patchChromas.length - extraChromas.length} chromas recorded earlier, bringing Patch 26.24 to ${patchChromas.length} catalog entries (${patchDiamondCount} Diamond tier, ${patchStandardCount} standard tier).`}</p>
+      <p class="article-meta">
+        <span>{isZh ? 'LoL Chroma Art 编辑团队' : 'LoL Chroma Art Editorial Team'}</span>
+        <span>·</span>
+        <time datetime={article.publishedAt}>{formatBlogDate(article.publishedAt, isZh ? 'zh' : 'en')}</time>
+        <span>·</span>
+        <span>{isZh ? `阅读约 ${article.readingMinutes} 分钟` : `${article.readingMinutes} min read`}</span>
+      </p>
+    </header>
+
+    <figure class="article-hero">
+      <a href={chromaHref(soraka)} aria-label={isZh ? `查看 ${soraka.nameZh} 详情` : `View ${soraka.nameEn} details`}>
+        <picture>
+          <source media="(max-width: 767px)" srcset={imageUrl(soraka.images.medium)} data-fallback={sourceImageUrl('medium', soraka.instanceId)} />
+          <img
+            src={imageUrl(soraka.images.large)}
+            data-fallback={sourceImageUrl('large', soraka.instanceId)}
+            data-placeholder="/placeholder.svg"
+            alt={isZh ? `${soraka.nameZh}钻石臻彩原画` : `${soraka.nameEn} diamond prestige chroma splash art`}
+            width="1920"
+            height="1080"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <figcaption>{isZh ? soraka.nameZh : soraka.nameEn}</figcaption>
+    </figure>
+
+    <section>
+      <h2>{isZh ? '本次追加后的 26.24 版本变化' : 'How Patch 26.24 stands after the update'}</h2>
+      {isZh ? (
+        <>
+          <p>本站目录已同步更新至 523 款臻彩。本次新入库的 4 款全部标记在《英雄联盟》端游 26.24 版本下，均属于<a href={skinlineHref}>玉剑传说</a>皮肤系列与<a href={universeHref}>玉剑传说</a>宇宙，品质档位统一为钻石臻彩，且中文副标题玉衡、开阳、天璇、瑶光均取自北斗七星。</p>
+          <p>算上<a href={earlierPatchHref}>先前整理的 12 款 26.24 版本臻彩</a>（灵魂莲华 5 款、剪纸仙灵 6 款、绝息圣堂 1 款），26.24 版本目前共计 {patchChromas.length} 款条目，其中钻石臻彩 {patchDiamondCount} 款、臻彩 {patchStandardCount} 款；玉剑传说系列在目录中的总数也来到 {immortalJourneyChromas.length} 款，含 {immortalJourneyDiamondCount} 款钻石臻彩。</p>
+        </>
+      ) : (
+        <>
+          <p>The catalog has been updated to 523 prestige chromas. All four new additions are tagged to League of Legends Patch 26.24, share the <a href={skinlineHref}>Immortal Journey</a> skinline and <a href={universeHref}>Immortal Journey</a> universe, and sit at Diamond tier. Their Chinese subtitles — Yuheng, Kaiyang, Tianxuan, and Yaoguang — are drawn from the Big Dipper.</p>
+          <p>Alongside the <a href={earlierPatchHref}>12 Patch 26.24 entries covered earlier</a> (five Spirit Blossom, six Mythmaker, one Broken Covenant), the patch now holds {patchChromas.length} entries in total: {patchDiamondCount} Diamond tier and {patchStandardCount} standard tier. Across the full catalog, Immortal Journey now accounts for {immortalJourneyChromas.length} prestige chromas, including {immortalJourneyDiamondCount} at Diamond tier.</p>
+        </>
+      )}
+    </section>
+
+    <section>
+      <h2>{isZh ? '四款新增钻石臻彩明细' : 'Details on the four new Diamond tier entries'}</h2>
+      {isZh ? (
+        <ul>
+          <li><a href={chromaHref(soraka)}><strong>{soraka.nameZh}</strong></a>：隶属<a href={heroHref(soraka)}>索拉卡</a>的<a href={skinHref(soraka)}>玉剑传说 星仙子</a>，配色记录为 #A3DED2 与 #F3AE6A。这是该皮肤在目录中的第 4 款臻彩（此前已有 26.23 珠光、15.17 胭脂与 14.17 丁香），也是该皮肤的第 2 款钻石臻彩。</li>
+          <li><a href={chromaHref(fiora)}><strong>{fiora.nameZh}</strong></a>：隶属<a href={heroHref(fiora)}>菲奥娜</a>的<a href={skinHref(fiora)}>玉剑传说 无双</a>，配色记录为 #D1C37C 与 #455076。在当前目录中，这是「玉剑传说 无双」收录的第 1 款臻彩。</li>
+          <li><a href={chromaHref(janna)}><strong>{janna.nameZh}</strong></a>：隶属<a href={heroHref(janna)}>迦娜</a>的<a href={skinHref(janna)}>玉剑传说 风仙子</a>，配色记录为 #A9E3EF 与 #DE9BD3。这是该皮肤在目录中的第 2 款臻彩（此前已有 13.13 毕方），也是该皮肤的第 1 款钻石臻彩。</li>
+          <li><a href={chromaHref(irelia)}><strong>{irelia.nameZh}</strong></a>：隶属<a href={heroHref(irelia)}>艾瑞莉娅</a>的<a href={skinHref(irelia)}>玉剑传说 舞剑仙</a>，配色记录为 #DEC78B 与 #96A9CE。这是该皮肤在目录中的第 4 款臻彩（此前已有 14.4 空翠烟霏、13.13 轩辕与 13.13 承影），也是该皮肤的第 2 款钻石臻彩。</li>
+        </ul>
+      ) : (
+        <ul>
+          <li><a href={chromaHref(soraka)}><strong>{soraka.nameEn}</strong></a>: attached to <a href={heroHref(soraka)}>Soraka</a>'s <a href={skinHref(soraka)}>Immortal Journey Soraka</a>, recorded with palette colors #A3DED2 and #F3AE6A. This is the skin's fourth cataloged prestige chroma (after Pearl in 26.23, 胭脂 in 15.17, and 丁香 in 14.17) and its second Diamond tier entry.</li>
+          <li><a href={chromaHref(fiora)}><strong>{fiora.nameEn}</strong></a>: attached to <a href={heroHref(fiora)}>Fiora</a>'s <a href={skinHref(fiora)}>Soaring Sword Fiora</a>, recorded with palette colors #D1C37C and #455076. This is the first prestige chroma recorded for Soaring Sword Fiora in the catalog.</li>
+          <li><a href={chromaHref(janna)}><strong>{janna.nameEn}</strong></a>: attached to <a href={heroHref(janna)}>Janna</a>'s <a href={skinHref(janna)}>Sacred Sword Janna</a>, recorded with palette colors #A9E3EF and #DE9BD3. This is the skin's second cataloged prestige chroma (after Patch 13.13) and its first at Diamond tier.</li>
+          <li><a href={chromaHref(irelia)}><strong>{irelia.nameEn}</strong></a>: attached to <a href={heroHref(irelia)}>Irelia</a>'s <a href={skinHref(irelia)}>Divine Sword Irelia</a>, recorded with palette colors #DEC78B and #96A9CE. This is the skin's fourth cataloged prestige chroma (following Patch 14.4 and two Patch 13.13 entries) and its second at Diamond tier.</li>
+        </ul>
+      )}
+    </section>
+
+    <section>
+      <h2>{isZh ? '新增原画一览' : 'Gallery of the four new additions'}</h2>
+      <p>{isZh ? '点击任意卡片可进入对应臻彩详情页查看完整原画与配色信息。' : 'Click any card to open the detail page with full artwork and recorded palette colors.'}</p>
+      <BlogChromaGrid>
+        {extraChromas.map((chroma) => <BlogPrestigeChromaCard chroma={chroma} {locale} />)}
+      </BlogChromaGrid>
+    </section>
+
+    <section class="faq">
+      <h2>{isZh ? '常见问题' : 'FAQ'}</h2>
+      {faqEntries.map((entry) => <details><summary>{entry.question}</summary><p set:html={entry.answer}></p></details>)}
+    </section>
+  </article>
+
+  <BlogAdjacentNavigation currentSlug={article.slug} {locale} />
+</BaseLayout>

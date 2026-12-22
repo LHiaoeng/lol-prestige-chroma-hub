@@ -55,6 +55,21 @@ export function formatBlogDate(date: string, language: 'en' | 'zh'): string {
 
 export const blogArticles: readonly BlogArticle[] = [
   {
+    slug: 'patch-26-24-immortal-journey-prestige-chromas',
+    href: '/blog/patch-26-24-immortal-journey-prestige-chromas/',
+    titleEn: 'LoL Patch 26.24 Update: 4 Extra Immortal Journey Prestige Chromas',
+    titleZh: '《英雄联盟》26.24 版本追加：4 款玉剑传说钻石臻彩',
+    summaryEn: 'Patch 26.24 adds four extra Diamond tier Immortal Journey prestige chromas named after stars of the Big Dipper in Chinese: Soraka (Halcyon), Fiora (Aureate), Janna (Windborn), and Irelia (Cloudmist). The patch now totals 16 entries in the catalog.',
+    summaryZh: '26.24 版本目录额外追加 4 款臻彩，全部归属玉剑传说系列且均为钻石臻彩：星仙子 索拉卡 玉衡、无双 菲奥娜 开阳、风仙子 迦娜 天璇、舞剑仙 艾瑞莉娅 瑶光。加上此前已收录的 12 款，26.24 版本目前共 16 款臻彩。',
+    publishedAt: '2026-12-22',
+    readingMinutes: 4,
+    coverUrl: 'https://img.chromaart.lol/chromas/049a8c76-b228-4180-bdab-9c21b18bffde/site3.jpg',
+    coverAltEn: 'Immortal Journey Soraka (Halcyon) diamond prestige chroma splash art — LoL Patch 26.24 extra additions',
+    coverAltZh: '玉剑传说 星仙子 玉衡钻石臻彩原画 — 26.24 版本额外新增臻彩',
+    adEligible: true,
+    category: 'news',
+  },
+  {
     slug: 'prestige-chroma-summon-2026-25',
     href: '/blog/prestige-chroma-summon-2026-25/',
     titleEn: 'Brilliant Prestige Chroma Summoning — Session 202625',

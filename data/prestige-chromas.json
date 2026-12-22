@@ -1,5 +1,201 @@
 [
   {
+    "id" : 530,
+    "skinId" : 16072,
+    "instanceId" : "049a8c76-b228-4180-bdab-9c21b18bffde",
+    "nameZh" : "玉剑传说 星仙子 玉衡",
+    "nameEn" : "Immortal Journey Soraka (Halcyon)",
+    "descriptionZh" : "",
+    "descriptionEn" : "",
+    "colors" : [
+      "#A3DED2",
+      "#F3AE6A"
+    ],
+    "heroId" : "16",
+    "heroNameZh" : "众星之子 索拉卡",
+    "heroNameEn" : "the Starchild Soraka",
+    "sourceSkinId" : 16037,
+    "skinSets" : [
+      {
+        "id" : 81,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "universes" : [
+      {
+        "id" : 30,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "skinNameZh" : "玉剑传说 星仙子",
+    "skinNameEn" : "Immortal Journey Soraka",
+    "categoryId" : "2",
+    "categoryName" : "钻石臻彩",
+    "tagId" : "2",
+    "gameVer" : "26.24",
+    "isNew" : true,
+    "rank" : 523,
+    "images" : {
+      "large" : "assets/chromas/049a8c76-b228-4180-bdab-9c21b18bffde/site3.jpg",
+      "small" : "assets/chromas/049a8c76-b228-4180-bdab-9c21b18bffde/site4.jpg",
+      "medium" : "assets/chromas/049a8c76-b228-4180-bdab-9c21b18bffde/site5.jpg",
+      "tag" : "assets/tags/x-2.png"
+    }
+  },
+  {
+    "id" : 529,
+    "skinId" : 114109,
+    "instanceId" : "3fcc1bb2-dfc1-498a-bd0c-8da56082744c",
+    "nameZh" : "玉剑传说 无双 开阳",
+    "nameEn" : "Soaring Sword Fiora (Aureate)",
+    "descriptionZh" : "",
+    "descriptionEn" : "",
+    "colors" : [
+      "#D1C37C",
+      "#455076"
+    ],
+    "heroId" : "114",
+    "heroNameZh" : "无双剑姬 菲奥娜",
+    "heroNameEn" : "the Grand Duelist Fiora",
+    "sourceSkinId" : 114022,
+    "skinSets" : [
+      {
+        "id" : 81,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "universes" : [
+      {
+        "id" : 30,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "skinNameZh" : "玉剑传说 无双",
+    "skinNameEn" : "Soaring Sword Fiora",
+    "categoryId" : "2",
+    "categoryName" : "钻石臻彩",
+    "tagId" : "2",
+    "gameVer" : "26.24",
+    "isNew" : true,
+    "rank" : 522,
+    "images" : {
+      "large" : "assets/chromas/3fcc1bb2-dfc1-498a-bd0c-8da56082744c/site3.jpg",
+      "small" : "assets/chromas/3fcc1bb2-dfc1-498a-bd0c-8da56082744c/site4.jpg",
+      "medium" : "assets/chromas/3fcc1bb2-dfc1-498a-bd0c-8da56082744c/site5.jpg",
+      "tag" : "assets/tags/x-2.png"
+    }
+  },
+  {
+    "id" : 528,
+    "skinId" : 40074,
+    "instanceId" : "646e6778-b584-4a32-9c5f-13bccee770ba",
+    "nameZh" : "玉剑传说 风仙子 天璇",
+    "nameEn" : "Sacred Sword Janna (Windborn)",
+    "descriptionZh" : "",
+    "descriptionEn" : "",
+    "colors" : [
+      "#A9E3EF",
+      "#DE9BD3"
+    ],
+    "heroId" : "40",
+    "heroNameZh" : "风暴之怒 迦娜",
+    "heroNameEn" : "the Storm's Fury Janna",
+    "sourceSkinId" : 40008,
+    "skinSets" : [
+      {
+        "id" : 81,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "universes" : [
+      {
+        "id" : 30,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "skinNameZh" : "玉剑传说 风仙子",
+    "skinNameEn" : "Sacred Sword Janna",
+    "categoryId" : "2",
+    "categoryName" : "钻石臻彩",
+    "tagId" : "2",
+    "gameVer" : "26.24",
+    "isNew" : true,
+    "rank" : 521,
+    "images" : {
+      "large" : "assets/chromas/646e6778-b584-4a32-9c5f-13bccee770ba/site3.jpg",
+      "small" : "assets/chromas/646e6778-b584-4a32-9c5f-13bccee770ba/site4.jpg",
+      "medium" : "assets/chromas/646e6778-b584-4a32-9c5f-13bccee770ba/site5.jpg",
+      "tag" : "assets/tags/x-2.png"
+    }
+  },
+  {
+    "id" : 527,
+    "skinId" : 39073,
+    "instanceId" : "7731df6e-bd84-46b8-b1e4-6bc6f0c75b26",
+    "nameZh" : "玉剑传说 舞剑仙 瑶光",
+    "nameEn" : "Divine Sword Irelia (Cloudmist)",
+    "descriptionZh" : "",
+    "descriptionEn" : "",
+    "colors" : [
+      "#DEC78B",
+      "#96A9CE"
+    ],
+    "heroId" : "39",
+    "heroNameZh" : "刀锋舞者 艾瑞莉娅",
+    "heroNameEn" : "the Blade Dancer Irelia",
+    "sourceSkinId" : 39006,
+    "skinSets" : [
+      {
+        "id" : 81,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "universes" : [
+      {
+        "id" : 30,
+        "nameZh" : "玉剑传说",
+        "nameEn" : "Immortal Journey",
+        "descriptionZh" : "很久以前，在一片远古之地上，很多灵魂聚集在众神下方，以测试他们的能力限度。愚蠢且自大，勇敢且公正，他们的旅程被写进了历史的不朽篇章中……",
+        "descriptionEn" : "Long ago, in an ancient land, many souls gathered beneath the gods to test the limits of their power. Foolish and arrogant, brave and just, their journeys are written into the immortal pages of history…"
+      }
+    ],
+    "skinNameZh" : "玉剑传说 舞剑仙",
+    "skinNameEn" : "Divine Sword Irelia",
+    "categoryId" : "2",
+    "categoryName" : "钻石臻彩",
+    "tagId" : "2",
+    "gameVer" : "26.24",
+    "isNew" : true,
+    "rank" : 520,
+    "images" : {
+      "large" : "assets/chromas/7731df6e-bd84-46b8-b1e4-6bc6f0c75b26/site3.jpg",
+      "small" : "assets/chromas/7731df6e-bd84-46b8-b1e4-6bc6f0c75b26/site4.jpg",
+      "medium" : "assets/chromas/7731df6e-bd84-46b8-b1e4-6bc6f0c75b26/site5.jpg",
+      "tag" : "assets/tags/x-2.png"
+    }
+  },
+  {
     "id" : 526,
     "skinId" : 22081,
     "instanceId" : "a27359a7-8381-4865-8ec1-0d6a2b6f9df1",
@@ -38,7 +234,7 @@
     "categoryName" : "钻石臻彩",
     "tagId" : "2",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 519,
     "images" : {
       "large" : "assets/chromas/a27359a7-8381-4865-8ec1-0d6a2b6f9df1/site3.jpg",
@@ -86,7 +282,7 @@
     "categoryName" : "钻石臻彩",
     "tagId" : "2",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 518,
     "images" : {
       "large" : "assets/chromas/d868bd11-7361-43b9-a832-5c6566d4ba97/site3.jpg",
@@ -134,7 +330,7 @@
     "categoryName" : "钻石臻彩",
     "tagId" : "2",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 517,
     "images" : {
       "large" : "assets/chromas/2bb83ee3-3eea-4a1a-a861-36459706e4a9/site3.jpg",
@@ -182,7 +378,7 @@
     "categoryName" : "臻彩",
     "tagId" : "4",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 516,
     "images" : {
       "large" : "assets/chromas/5cd13ba3-6b30-4e36-bf61-d163b5e3d049/site3.jpg",
@@ -230,7 +426,7 @@
     "categoryName" : "臻彩",
     "tagId" : "4",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 515,
     "images" : {
       "large" : "assets/chromas/386211f5-feb7-4f7d-bcfc-63cd896e33c1/site3.jpg",
@@ -274,17 +470,17 @@
     ],
     "skinNameZh" : "灵魂莲华 彗",
     "skinNameEn" : "Spirit Blossom Hwei",
-    "categoryId" : "4",
-    "categoryName" : "臻彩",
-    "tagId" : "4",
+    "categoryId" : "2",
+    "categoryName" : "钻石臻彩",
+    "tagId" : "2",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 514,
     "images" : {
       "large" : "assets/chromas/9333a945-829b-40fc-97b0-bf766b448f58/site3.jpg",
       "small" : "assets/chromas/9333a945-829b-40fc-97b0-bf766b448f58/site4.jpg",
       "medium" : "assets/chromas/9333a945-829b-40fc-97b0-bf766b448f58/site5.jpg",
-      "tag" : "assets/tags/x-4.png"
+      "tag" : "assets/tags/x-2.png"
     }
   },
   {
@@ -322,17 +518,17 @@
     ],
     "skinNameZh" : "剪纸仙灵 娜美",
     "skinNameEn" : "Mythmaker Nami",
-    "categoryId" : "4",
-    "categoryName" : "臻彩",
-    "tagId" : "4",
+    "categoryId" : "2",
+    "categoryName" : "钻石臻彩",
+    "tagId" : "2",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 513,
     "images" : {
       "large" : "assets/chromas/b9b7fec0-6c77-4560-8d56-63f05ffb59ca/site3.jpg",
       "small" : "assets/chromas/b9b7fec0-6c77-4560-8d56-63f05ffb59ca/site4.jpg",
       "medium" : "assets/chromas/b9b7fec0-6c77-4560-8d56-63f05ffb59ca/site5.jpg",
-      "tag" : "assets/tags/x-4.png"
+      "tag" : "assets/tags/x-2.png"
     }
   },
   {
@@ -374,7 +570,7 @@
     "categoryName" : "臻彩",
     "tagId" : "4",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 512,
     "images" : {
       "large" : "assets/chromas/953f012d-26e1-4721-aae1-edbce85b7fc6/site3.jpg",
@@ -422,7 +618,7 @@
     "categoryName" : "臻彩",
     "tagId" : "4",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 511,
     "images" : {
       "large" : "assets/chromas/6713eab5-b7e5-4310-b404-191b8ea69170/site3.jpg",
@@ -470,7 +666,7 @@
     "categoryName" : "臻彩",
     "tagId" : "4",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 510,
     "images" : {
       "large" : "assets/chromas/50bd30d6-b2ee-41f5-a1bb-78d204ace9ea/site3.jpg",
@@ -518,7 +714,7 @@
     "categoryName" : "臻彩",
     "tagId" : "4",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 509,
     "images" : {
       "large" : "assets/chromas/7e8384ed-dd2a-46f0-b0c4-61db4ba11c68/site3.jpg",
@@ -566,7 +762,7 @@
     "categoryName" : "臻彩",
     "tagId" : "4",
     "gameVer" : "26.24",
-    "isNew" : true,
+    "isNew" : false,
     "rank" : 508,
     "images" : {
       "large" : "assets/chromas/554e48fa-1dd5-4d5e-a54c-5d21b128ac63/site3.jpg",
@@ -850,9 +1046,9 @@
     ],
     "skinNameZh" : "斗魂觉醒 格温",
     "skinNameEn" : "Soul Fighter Gwen",
-    "categoryId" : "4",
-    "categoryName" : "臻彩",
-    "tagId" : "4",
+    "categoryId" : "2",
+    "categoryName" : "钻石臻彩",
+    "tagId" : "2",
     "gameVer" : "26.23",
     "isNew" : false,
     "rank" : 502,
@@ -860,7 +1056,7 @@
       "large" : "assets/chromas/616b84ca-5ed9-4f4a-abe7-39ded87a6330/site3.jpg",
       "small" : "assets/chromas/616b84ca-5ed9-4f4a-abe7-39ded87a6330/site4.jpg",
       "medium" : "assets/chromas/616b84ca-5ed9-4f4a-abe7-39ded87a6330/site5.jpg",
-      "tag" : "assets/tags/x-4.png"
+      "tag" : "assets/tags/x-2.png"
     }
   },
   {
@@ -2104,7 +2300,15 @@
         "descriptionEn" : "There's a song that connects us all. It's hidden deep within, sleeping until we choose to wake it. Close your eyes and listen. Hear that? That's the magic in your heart, the sound of your soul!"
       }
     ],
-    "universes" : [ ],
+    "universes" : [
+      {
+        "id" : 140,
+        "nameZh" : "心之合唱",
+        "nameEn" : "Hearts' Chorus",
+        "descriptionZh" : "每个人的灵魂深处都沉睡着魔法。要唤醒它，只需要勇气、一个开放的心态、以及改变世界的坚定信念。",
+        "descriptionEn" : "Magic lies dormant within every soul. To awaken it again, all it takes is courage, an open mind, and enough conviction to change the world."
+      }
+    ],
     "skinNameZh" : "心之歌 萨勒芬妮",
     "skinNameEn" : "Heartsong Seraphine",
     "categoryId" : "2",
@@ -2144,7 +2348,15 @@
         "descriptionEn" : "There's a song that connects us all. It's hidden deep within, sleeping until we choose to wake it. Close your eyes and listen. Hear that? That's the magic in your heart, the sound of your soul!"
       }
     ],
-    "universes" : [ ],
+    "universes" : [
+      {
+        "id" : 140,
+        "nameZh" : "心之合唱",
+        "nameEn" : "Hearts' Chorus",
+        "descriptionZh" : "每个人的灵魂深处都沉睡着魔法。要唤醒它，只需要勇气、一个开放的心态、以及改变世界的坚定信念。",
+        "descriptionEn" : "Magic lies dormant within every soul. To awaken it again, all it takes is courage, an open mind, and enough conviction to change the world."
+      }
+    ],
     "skinNameZh" : "心之歌 萨勒芬妮",
     "skinNameEn" : "Heartsong Seraphine",
     "categoryId" : "2",
@@ -2184,7 +2396,15 @@
         "descriptionEn" : "There's a song that connects us all. It's hidden deep within, sleeping until we choose to wake it. Close your eyes and listen. Hear that? That's the magic in your heart, the sound of your soul!"
       }
     ],
-    "universes" : [ ],
+    "universes" : [
+      {
+        "id" : 140,
+        "nameZh" : "心之合唱",
+        "nameEn" : "Hearts' Chorus",
+        "descriptionZh" : "每个人的灵魂深处都沉睡着魔法。要唤醒它，只需要勇气、一个开放的心态、以及改变世界的坚定信念。",
+        "descriptionEn" : "Magic lies dormant within every soul. To awaken it again, all it takes is courage, an open mind, and enough conviction to change the world."
+      }
+    ],
     "skinNameZh" : "心之歌 萨勒芬妮",
     "skinNameEn" : "Heartsong Seraphine",
     "categoryId" : "2",
