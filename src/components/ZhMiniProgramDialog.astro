@@ -1,0 +1,271 @@
+---
+// 仅在中文版（/zh-cn/）页面渲染，避免影响英文版与 AdSense 排版
+---
+<dialog
+  id="zh-miniprogram-dialog"
+  class="zh-mp-dialog"
+  aria-labelledby="zh-mp-dialog-title"
+>
+  <div class="zh-mp-card">
+    <button
+      type="button"
+      class="zh-mp-close"
+      data-close-zh-miniprogram
+      aria-label="关闭小程序码弹窗"
+      title="关闭 (ESC)"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+
+    <div class="zh-mp-plate">
+      <img
+        src="/img/promo-miniprogram-scan-and-search.webp"
+        alt="轮换先知微信小程序扫码与微信搜一搜指引"
+        width="720"
+        height="265"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div class="zh-mp-heading">
+      <h2 id="zh-mp-dialog-title" class="zh-mp-title">轮换先知</h2>
+      <span class="zh-mp-badge">微信小程序</span>
+    </div>
+
+    <p class="zh-mp-slogan">联盟轮换与活动，掌上一眼先知</p>
+    <p class="zh-mp-features">神话商城 · 臻彩原画 · 云顶商城 · 圣堂 · 通行证 · 联盟日历</p>
+    <p class="zh-mp-hint">手机访问可长按识别，或复制名称在微信搜索</p>
+
+    <button
+      type="button"
+      class="zh-mp-copy"
+      data-copy-zh-miniprogram
+      aria-live="polite"
+      title="复制小程序名称「轮换先知」"
+    >
+      复制名称
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('zh-miniprogram-dialog') as HTMLDialogElement | null;
+  if (dialog) {
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-close-zh-miniprogram]');
+    const copyBtn = dialog.querySelector<HTMLButtonElement>('[data-copy-zh-miniprogram]');
+    let copyTimer: number | null = null;
+
+    const resetCopy = () => {
+      if (copyTimer !== null) {
+        window.clearTimeout(copyTimer);
+        copyTimer = null;
+      }
+      if (copyBtn) {
+        copyBtn.textContent = '复制名称';
+        copyBtn.classList.remove('is-copied');
+      }
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-open-zh-miniprogram]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', resetCopy);
+
+    copyBtn?.addEventListener('click', async () => {
+      resetCopy();
+      let ok = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText('轮换先知');
+          ok = true;
+        }
+      } catch {
+        // fallback below
+      }
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = '轮换先知';
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {
+          ok = false;
+        }
+      }
+      copyBtn.textContent = ok ? '已复制' : '复制失败，请重试';
+      if (ok) copyBtn.classList.add('is-copied');
+      copyTimer = window.setTimeout(resetCopy, 2200);
+    });
+  }
+</script>
+
+<style is:global>
+  .zh-mp-dialog {
+    margin: auto;
+    padding: 0;
+    width: min(420px, calc(100vw - 24px));
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card, 12px);
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: var(--shadow-card);
+    overflow: auto;
+  }
+
+  .zh-mp-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.56);
+    backdrop-filter: blur(4px);
+  }
+
+  .zh-mp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 20px 22px;
+    text-align: center;
+  }
+
+  .zh-mp-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .zh-mp-close:hover {
+    color: var(--text);
+    background: var(--line);
+  }
+
+  .zh-mp-plate {
+    width: 100%;
+    padding: 10px 12px;
+    line-height: 0;
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  }
+
+  html[data-theme="light"] .zh-mp-plate {
+    border-color: var(--line);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .zh-mp-plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .zh-mp-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .zh-mp-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .zh-mp-badge {
+    padding: 2px 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 999px;
+    color: #d66912;
+    background: rgba(214, 105, 18, 0.12);
+    border: 1px solid rgba(214, 105, 18, 0.3);
+  }
+
+  .zh-mp-slogan {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .zh-mp-features {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .zh-mp-hint {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+
+  .zh-mp-copy {
+    margin-top: 14px;
+    min-height: 36px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .zh-mp-copy:hover,
+  .zh-mp-copy.is-copied {
+    border-color: #d66912;
+    color: #d66912;
+  }
+
+  footer .footer-links .footer-link-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  footer .footer-links .footer-link-btn:hover {
+    color: var(--gold-text);
+    text-decoration: underline;
+  }
+</style>

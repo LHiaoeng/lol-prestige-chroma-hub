@@ -181,6 +181,14 @@ const jsonLd = {
       <p>我们会将报告与现有资料进行对照。确认属实的事实错误会在下一次内容更新中修正，重大修改会更新核验日期。如果建议无法核验、与更可靠的来源冲突，或在没有当前官方公告的情况下声称某项内容仍可获取，我们可能不会采纳。</p>
     </section>
 
+    <section class="miniprogram-section">
+      <h2>微信小程序 · 轮换先知</h2>
+      <p>想在手机端随时查看英雄联盟每日/每周神话商城轮换、臻彩原画、云顶商城、圣堂、通行证与联盟日历，可使用 BreadJ 出品的「轮换先知」微信小程序——<strong>联盟轮换与活动，掌上一眼先知</strong>。</p>
+      <div class="miniprogram-promo-card">
+        <img src="/img/promo-miniprogram-scan-and-search.webp" alt="轮换先知微信小程序扫码与微信搜一搜指引" width="720" height="265" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
     <section class="contact-section">
       <h2>联系我们</h2>
       <p>如果你想询问某条图鉴记录、编辑决定、资料来源或纠错结果，请使用上方联系方式并附上相关网址。欢迎能够帮助这份资料保持准确的具体、可核验反馈。</p>
@@ -211,6 +219,9 @@ const jsonLd = {
     .correction-panel ul { margin: 0; padding-left: 1.25rem; }
     .correction-panel li { margin-top: 8px; }
     .correction-panel li:first-child { margin-top: 0; }
+    .miniprogram-promo-card { margin-top: 18px; max-width: 420px; padding: 12px 14px; background: #fff; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-card); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14); line-height: 0; }
+    html[data-theme="light"] .miniprogram-promo-card { border-color: var(--line); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+    .miniprogram-promo-card img { display: block; width: 100%; height: auto; border-radius: 6px; }
     .contact-section { display: flex; flex-direction: column; }
     .contact-list { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
     .contact-list li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-card); transition: border-color .2s ease; }
